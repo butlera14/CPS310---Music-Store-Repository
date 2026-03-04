@@ -1,10 +1,14 @@
 import sqlite3
+import os
 
 def main():
-    conn = sqlite3.connect('db\hauerDatabase.db')
+    script_path = os.path.dirname(os.path.abspath(__file__))
+    db_path = os.path.join(script_path, "test.db")
+
+    conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
 
-    if conn is not None:
+    if conn is None:
         print("Failed to connect to the database.")
         return
 
