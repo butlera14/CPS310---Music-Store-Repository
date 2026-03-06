@@ -12,14 +12,65 @@ def main():
         print("Failed to connect to the database.")
         return
 
-    table = """
-    CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        email TEXT NOT NULL UNIQUE
+    # EMPLOYEES
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS employees (
+        employee_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        first TEXT NOT NULL,
+        middle_initial TEXT,
+        last TEXT NOT NULL,
+        phone INTERGER NOT NULL,
+        email TEXT NOT NULL,
+        date_of_birth TEXT NOT NULL,
+        hourly_rate REAL NOT NULL,
+        status TEXT NOT NULL
     );
-    """
-    cursor.execute(table)
+    """)
+
+    # INSTRUCTORS
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS instructors (
+        employee_id INTEGER PRIMARY KEY,
+        bio TEXT NOT NULL,
+        lesson_rate REAL NOT NULL,
+        status TEXT NOT NULL
+    );
+    """)
+
+    # TECHNICIANS
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS technicians (
+        employee_id INTEGER PRIMARY KEY,
+        specialty TEXT NOT NULL,
+        status TEXT NOT NULL
+    );
+    """)
+
+    # CASHIERS
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS cashiers (
+        employee_id INTEGER PRIMARY KEY,
+        register_password TEXT NOT NULL,
+        status TEXT NOT NULL
+    );
+    """)
+
+    # RESTOCKER
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS cashiers (
+        employee_id INTEGER PRIMARY KEY,
+        status TEXT NOT NULL
+    );
+    """)
+
+    # REGISTER SESSIONS
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS register_sessions (
+        session_id INTEGER PRIMARY KEY,
+        status TEXT NOT NULL
+    );
+    """)
+
     conn.commit
 
     print("Welcome to the Hauer Database!")
