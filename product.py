@@ -10,6 +10,6 @@ class Product:
         self.status = status
 
     def displayInfo(self):
-        print("ProductID: " + self.productID + "\nSupplierID: " + self.supplierID + "\nName: " + self.name + "\nPrice: " + self.price +
-              "\nDescription: " + self.description + "\nQuantity: " + self.quantity + "\nStatus: " + self.status)
+        print("ProductID: " + str(self.productID) + "\nSupplierID: " + str(self.supplierID) + "\nName: " + self.name + "\nPrice: " + str(self.price) +
+              "\nDescription: " + self.description + "\nQuantity: " + str(self.quantity) + "\nStatus: " + self.status)
 
