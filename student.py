@@ -1,4 +1,4 @@
-class Template:
+class Student:
 
     def __init__(self, studentID, cusotmerID, instructorID, startDate, endDate, startTime, duration, instrument, discount, status):
         self.studentID = studentID

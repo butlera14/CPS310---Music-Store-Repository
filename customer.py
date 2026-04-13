@@ -1,4 +1,4 @@
-class Template:
+class Customer:
 
     def __init__(self, customerID, first, middleInitial, last, phone, email, newsLetter, status):
         self.customerID = customerID

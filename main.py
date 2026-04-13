@@ -220,6 +220,7 @@ def main():
         reservation_id INTEGER PRIMARY KEY AUTOINCREMENT,
         instructor_id INTEGER NOT NULL,
         room_id INTEGER NOT NULL,
+        date TEXT NOT NULL,
         start_time TEXT NOT NULL,
         duration TEXT NOT NULL,
         status TEXT NOT NULL,
