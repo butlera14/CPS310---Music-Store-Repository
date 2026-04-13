@@ -16,14 +16,17 @@
 
 #### Member 3: Scott Chee-wah <cheewahs1@udayton.edu>
 
-
 This file should be written in the Markdown syntax, which can be found here: https://confluence.atlassian.com/bitbucketserver/markdown-syntax-guide-776639995.html
 
 # Introduction
 
+For CPS 310 System Analysis we were taked with designing a system for a database and diagramming how things interact with one another. This code is the implimentation of the systems working with one another in order to make an overall working structured system as stated in Phase III's instructions. 
+
+In our team's case we are focused on how the music store, Hauer Music, fuctions relating to their procedures storing employee information, product information, and otherwise storage of information. This is focused on how each of these components work with one another such as the customer checking out a product and how that would impact the stock of an item, or the process of adding an employee to the roster as stated in the use case diagrams.  
 
 # Design
 
+The design of our system is based on Phases I&II in which we developed the idea that we planned on focusing on, the structure of a store system such as Hauer Music, the development of the usecase diagrams for interactions with the system, and overall diagrams done such as the overall class & ER diagrams when looking at how the system interacts based on the inputted information and task given by the user. 
 
 # Implementation
 
