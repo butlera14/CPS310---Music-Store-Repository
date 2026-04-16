@@ -102,6 +102,7 @@ def main():
         middle_initial TEXT,
         last TEXT NOT NULL,
         phone TEXT,
+        date_of_birth TEXT,
         email TEXT NOT NULL,
         news_letter INTEGER NOT NULL,
         status TEXT NOT NULL
@@ -132,6 +133,7 @@ def main():
         repair_id INTEGER PRIMARY KEY AUTOINCREMENT,
         technician_id INTEGER NOT NULL,
         customer_id INTEGER NOT NULL,
+        date TEXT NOT NULL,
         instrument_name TEXT,
         serial_number TEXT,
         brand TEXT,
@@ -175,6 +177,7 @@ def main():
     CREATE TABLE IF NOT EXISTS transactions (
         transaction_id INTEGER PRIMARY KEY AUTOINCREMENT,
         cashier_id INTEGER NOT NULL,
+        date TEXT NOT NULL,
         status TEXT NOT NULL,
         FOREIGN KEY(cashier_id) REFERENCES cashiers(employee_id)
     );
