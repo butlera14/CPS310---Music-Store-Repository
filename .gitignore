@@ -206,3 +206,4 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 HauerDB.db test.db
+HauerMusicStore/HauerDB.db
