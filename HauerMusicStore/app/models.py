@@ -78,11 +78,11 @@ class AuthUserUserPermissions(models.Model):
 class Customer(models.Model):
     customer_id = models.AutoField(primary_key=True, blank=True, null=False)
     first = models.TextField()
-    middle_initial = models.TextField(blank=True, null=True)
+    middle_initial = models.TextField(blank=True, null=True, max_length=1)
     last = models.TextField()
     phone = models.TextField(blank=True, null=True)
-    date_of_birth = models.TextField(blank=True, null=True)
-    email = models.TextField()
+    date_of_birth = models.DateField(blank=True, null=True)
+    email = models.EmailField()
     news_letter = models.IntegerField()
     status = models.TextField()
 
@@ -138,12 +138,12 @@ class DjangoSession(models.Model):
 class Employee(models.Model):
     employee_id = models.AutoField(primary_key=True, blank=True, null=False)
     first = models.TextField()
-    middle_initial = models.TextField(blank=True, null=True)
+    middle_initial = models.TextField(blank=True, null=True, max_length=1)
     last = models.TextField()
     phone = models.TextField()
-    email = models.TextField()
-    date_of_birth = models.TextField()
-    hourly_rate = models.FloatField()
+    email = models.EmailField()
+    date_of_birth = models.DateField()
+    hourly_rate = models.DecimalField(max_digits=5, decimal_places=2)
     status = models.TextField()
 
     class Meta:
@@ -174,7 +174,7 @@ class Technician(models.Model):
 class Instructor(models.Model):
     employee = models.OneToOneField(Employee, models.DO_NOTHING, primary_key=True, blank=True, null=False)
     bio = models.TextField()
-    lesson_rate = models.FloatField()
+    lesson_rate = models.DecimalField(max_digits=5, decimal_places=2)
     status = models.TextField()
 
     class Meta:
@@ -184,10 +184,10 @@ class Instructor(models.Model):
 
 class GiftCard(models.Model):
     card_id = models.AutoField(primary_key=True, blank=True, null=False)
-    card_number = models.TextField(unique=True)
-    card_pin = models.TextField()
-    balance = models.FloatField()
-    expiration_date = models.TextField()
+    card_number = models.TextField(unique=True, max_length=16)
+    card_pin = models.TextField(max_length=6)
+    balance = models.DecimalField(max_digits=10, decimal_places=2)
+    expiration_date = models.DateField()
     status = models.TextField()
 
     class Meta:
@@ -209,11 +209,11 @@ class PracticeRoom(models.Model):
 class RegisterSession(models.Model):
     session_id = models.AutoField(primary_key=True, blank=True, null=False)
     cashier = models.ForeignKey(Cashier, models.DO_NOTHING)
-    date = models.TextField()
-    start_time = models.TextField()
-    end_time = models.TextField()
-    start_balance = models.FloatField()
-    end_balance = models.FloatField()
+    date = models.DateField()
+    start_time = models.TimeField()
+    end_time = models.TimeField()
+    start_balance = models.DecimalField(max_digits=10, decimal_places=2)
+    end_balance = models.DecimalField(max_digits=10, decimal_places=2)
     status = models.TextField()
 
     class Meta:
@@ -225,7 +225,7 @@ class Repair(models.Model):
     repair_id = models.AutoField(primary_key=True, blank=True, null=False)
     technician = models.ForeignKey(Technician, models.DO_NOTHING)
     customer = models.ForeignKey(Customer, models.DO_NOTHING)
-    date = models.TextField()
+    date = models.DateField()
     instrument_name = models.TextField(blank=True, null=True)
     serial_number = models.TextField(blank=True, null=True)
     brand = models.TextField(blank=True, null=True)
@@ -243,9 +243,9 @@ class Reservation(models.Model):
     reservation_id = models.AutoField(primary_key=True, blank=True, null=False)
     instructor = models.ForeignKey(Instructor, models.DO_NOTHING)
     room = models.ForeignKey(PracticeRoom, models.DO_NOTHING)
-    date = models.TextField()
-    start_time = models.TextField()
-    duration = models.TextField()
+    date = models.DateField()
+    start_time = models.TimeField()
+    duration = models.TimeField()
     status = models.TextField()
 
     class Meta:
@@ -266,12 +266,12 @@ class Student(models.Model):
     student_id = models.AutoField(primary_key=True, blank=True, null=False)
     customer = models.ForeignKey(Customer, models.DO_NOTHING)
     instructor = models.ForeignKey(Instructor, models.DO_NOTHING)
-    start_date = models.TextField()
-    end_date = models.TextField(blank=True, null=True)
+    start_date = models.DateField()
+    end_date = models.DateField(blank=True, null=True)
     instrument = models.TextField(blank=True, null=True)
-    start_time = models.TextField()
-    duration = models.IntegerField()
-    discount = models.FloatField(blank=True, null=True)
+    start_time = models.TimeField()
+    duration = models.TimeField()
+    discount = models.DecimalField(blank=True, null=True, max_digits=5, decimal_places=2)
     status = models.TextField()
 
     class Meta:
@@ -282,7 +282,7 @@ class Student(models.Model):
 class Supplier(models.Model):
     supplier_id = models.AutoField(primary_key=True, blank=True, null=False)
     name = models.TextField()
-    email = models.TextField(blank=True, null=True)
+    email = models.EmailField(blank=True, null=True)
     phone = models.TextField(blank=True, null=True)
     description = models.TextField(blank=True, null=True)
     status = models.TextField()
@@ -296,7 +296,7 @@ class Product(models.Model):
     product_id = models.AutoField(primary_key=True, blank=True, null=False)
     supplier = models.ForeignKey(Supplier, models.DO_NOTHING)
     name = models.TextField()
-    price = models.FloatField()
+    price = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField()
     quantity = models.IntegerField()
     status = models.TextField()
@@ -321,7 +321,7 @@ class RestockOrder(models.Model):
 class Transaction(models.Model):
     transaction_id = models.AutoField(primary_key=True, blank=True, null=False)
     cashier = models.ForeignKey(Cashier, models.DO_NOTHING)
-    date = models.TextField()
+    date = models.DateField()
     status = models.TextField()
 
     class Meta:
