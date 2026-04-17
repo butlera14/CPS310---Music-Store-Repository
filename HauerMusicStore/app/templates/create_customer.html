@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Create Customer</title>
+    </head>
+    <body>
+        {% include "includes/header.html" %}
+        <h1>Create Customer</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label>First: </label>
+            {{ form.first }}
+
+            <label>Middle Initial: </label>
+            {{ form.middle_initial }}
+            {{ form.middle_initial.errors }}
+
+            <label>Last: </label>
+            {{ form.last }}
+
+            <label>Phone: </label>
+            {{ form.phone }}
+            {{ form.phone.errors }}
+
+            <label>Email: </label>
+            {{ form.email }}
+            {{ form.email.errors }}
+
+            <label>News Letter</label>
+            {{ form.news_letter }}
+
+            <button type="submit">Create Customer</button>
+
+        </form>
+        {% include "includes/footer.html" %}
+    </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Create Reapir</title>
+    </head>
+    <body>
+        {% include "includes/header.html" %}
+
+        <h1>Create New Repair</h1>
+        
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label>Technician: </label>
+            {{ form.technician }}
+
+            <label>Customer: </label>
+            {{ form.customer }}
+
+            <label>Date: </label>
+            {{ form.date }}
+
+            <label>Instrument Name: </label>
+            {{ form.instrument_name }}
+
+            <label>Serial Number: </label>
+            {{ form.serial_number }}
+
+            <label>Brand:</label>
+            {{ form.brand }}
+
+            <label>Problem Description:</label>
+            {{ form.problem_description }}
+
+            <label>Repair Summary:</label>
+            {{ form.repair_summary }}
+
+            <label>Labor Hours:</label>
+            {{ form.labor_hours }}
+
+            <label>Status:</label>
+            {{ form.status }}
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+        {% include "includes/footer.html" %}
+    </body>
+</html>
