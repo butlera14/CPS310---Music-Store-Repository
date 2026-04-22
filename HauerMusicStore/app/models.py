@@ -179,6 +179,8 @@ class Cashier(models.Model):
         db_table = 'cashiers'
 
 
+
+
 class Technician(models.Model):
     STATUS_CHOICES = [
         ("active", "Active"),
@@ -252,17 +254,41 @@ class RegisterSession(models.Model):
         ("inactive", "Inactive"),
     ]
     session_id = models.AutoField(primary_key=True, blank=True, null=False)
-    cashier = models.ForeignKey(Cashier, models.DO_NOTHING)
+
+    cashier = models.ForeignKey(Cashier, on_delete=models.PROTECT, related_name="sessions")
+
     date = models.DateField()
-    start_time = models.TimeField()
-    end_time = models.TimeField()
+    start_time = models.TimeField(auto_now_add=True)
+    end_time = models.TimeField(null = True, blank = True)
+
     start_balance = models.DecimalField(max_digits=10, decimal_places=2)
     end_balance = models.DecimalField(max_digits=10, decimal_places=2)
     status = models.TextField(choices=STATUS_CHOICES, default="active")
+    end_balance = models.DecimalField(max_digits=10, decimal_places=2, null = True, blank = True)
+    expected_balance = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+
+
+    status = models.TextField()
 
     class Meta:
         managed = False
         db_table = 'register_sessions'
+
+    def start_session(self):
+        self.status = "Open"
+        self.expected_balance = self.start_balance
+        self.save()
+
+    def end_session(self):
+        self.status = "Closed"
+        self.end_time = timezone.now().time()
+        self.end_balance = end_balance
+        self.save()
+
+    def balance_difference(self):
+        if self.end_balance is None:
+            return None
+        return self.end_balance - self.expected_balance
 
 
 class Repair(models.Model):
@@ -365,7 +391,7 @@ class Product(models.Model):
         ("inactive", "Inactive"),
     ]
     product_id = models.AutoField(primary_key=True, blank=True, null=False)
-    supplier = models.ForeignKey(Supplier, models.DO_NOTHING)
+    supplier = models.ForeignKey(Supplier, models.PROTECT)
     name = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField()
@@ -394,6 +420,10 @@ class RestockOrder(models.Model):
 
 
 class Transaction(models.Model):
+    transaction_id = models.AutoField(primary_key = True, blank = True, null = False)
+    cashier = models.ForeignKey(Cashier, on_delete=models.PROTECT, related_name="transactions")
+    date = models.DateField(auto_now_add=True)
+    status = models.TextField()
     STATUS_CHOICES = [
         ("active", "Active"),
         ("inactive", "Inactive"),
@@ -407,6 +437,30 @@ class Transaction(models.Model):
         managed = False
         db_table = 'transactions'
 
+    def checkout(self, items, payment_type):
+        total = 0
+
+        for item in items:
+            product = item["product"]
+            qty = item["quantity"]
+
+            TransactionItem.objects.create(transaction=self, product=product, quantity=qty, status = "active")
+
+            total += qty * product.price
+
+            product.quantity -= qty
+            product.save()
+
+        self.total_amount = total
+        self.payment_type = payment_type
+        self.save()
+
+        if payment_type == "cash":
+            self.session.expected_balance += total
+            self.session.save()
+
+        return self.transaction_id
+
 
 class TransactionItem(models.Model):
     STATUS_CHOICES = [
@@ -414,8 +468,10 @@ class TransactionItem(models.Model):
         ("inactive", "Inactive"),
     ]
     transaction_item_id = models.AutoField(primary_key=True, blank=True, null=False)
-    transaction = models.ForeignKey(Transaction, models.DO_NOTHING)
-    product = models.ForeignKey(Product, models.DO_NOTHING)
+
+    transaction = models.ForeignKey(Transaction, models.PROTECT)
+    product = models.ForeignKey(Product, models.PROTECT)
+
     quantity = models.IntegerField()
     status = models.TextField(choices=STATUS_CHOICES, default="active")
 

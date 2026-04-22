@@ -18,6 +18,10 @@ def employee_list(request):
             employees = Employee.objects.all()
     return render(request, 'employees.html', {'employees': employees})
 
+def product_list(request):
+    products = Product.objects.all()
+    return render(request, 'products.hmtl', {'products': products})
+
 def create_customer(request):
     if request.method == "POST":
         form = CustomerForm(request.POST)
