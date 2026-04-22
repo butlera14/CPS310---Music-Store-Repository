@@ -3,19 +3,104 @@ from .models import *
 from .forms import *
 
 # Create your views here.
+def create_student(request, id):
+    customer = get_object_or_404(Customer, customer_id=id)
+    if request.method == "POST":
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            obj = form.save(commit=False)
+            obj.customer = customer
+            obj.save()
+            return redirect('/manage-customers/' + str(customer.customer_id))
+    else:
+        form = StudentForm()
+    return render(request, 'create_student.html', {"form": form, "customer": customer})
+
+def edit_student(request, id):
+    student = get_object_or_404(Student, student_id=id)
+    customer = get_object_or_404(Customer, customer_id=student.customer.customer_id)
+    if request.method == "POST":
+        form = StudentForm(request.POST, instance=student)
+        if form.is_valid():
+            obj = form.save(commit=False)
+            obj.customer = customer
+            obj.save()
+            return redirect('/manage-customers/student/' + str(student.student_id), student_id=id)
+    else:
+        form = StudentForm(instance=student)
+    return render(request, "create_student.html", {"form": form, "customer": customer})
+
+def view_student(request, id):
+    student = get_object_or_404(Student, student_id=id)
+    return render(request, "view_student.html", {"student": student})
+
+def edit_customer(request, id):
+    customer = get_object_or_404(Customer, customer_id=id)
+    if request.method == "POST":
+        form = CustomerForm(request.POST, instance=customer)
+        if form.is_valid():
+            form.save()
+            return redirect('/manage-customers/' + str(customer.customer_id), customer_id=id)
+    else:
+        form = CustomerForm(instance=customer)
+    return render(request, "create_customer.html", {"form": form})
+
+def view_customer(request, id):
+    customer = get_object_or_404(Customer, customer_id=id)
+    students = Student.objects.filter(customer_id = id)
+    return render(request, "view_customer.html", {"customer": customer, "students": students})
+
+def customer_list(request):
+    customers = Customer.objects.all()
+    return render(request, "manage_customers.html", {"customers": customers})
+
 def restock_order_list(request):
     orders = RestockOrder.objects.all().order_by("date")
     return render(request, "restock_orders.html", {"orders": orders})
 
-def create_restock_order(request):
+def create_restock_order(request, id):
+    product = get_object_or_404(Product, product_id=id)
     if request.method == "POST":
         form = RestockOrderForm(request.POST)
         if form.is_valid():
-            form.save()
-            return redirect('')
+            obj = form.save(commit=False)
+            obj.product = product
+            obj.save()
+            product.quantity += obj.quantity
+            product.save()
+            return redirect('/manage-products/' + str(product.product_id), product_id=id)
     else:
         form = RestockOrderForm()
-    return render(request, 'create_restock_order.html', {"form": form})
+    return render(request, 'create_restock_order.html', {"form": form, "product": product})
+
+def view_supplier(request, id):
+    supplier = get_object_or_404(Supplier, supplier_id=id)
+    products = Product.objects.filter(supplier_id = id)
+    return render(request, "view_supplier.html", {"supplier": supplier, "products": products})
+
+def edit_supplier(request, id):
+    supplier = get_object_or_404(Supplier, supplier_id=id)
+
+    if request.method == "POST":
+        form = SupplierForm(request.POST, instance=supplier)
+        
+        if form.is_valid():
+            supplier = form.save()
+            return redirect("/manage-products/suppliers/" + str(supplier.supplier_id), supplier_id=id)
+    else:
+        form = SupplierForm(instance=supplier)
+    return render(request, "create_supplier.html", {"form": form})
+
+def edit_product(request, id):
+    product = get_object_or_404(Product, product_id=id)
+    if request.method == "POST":
+        form = ProductForm(request.POST, instance=product)
+        if form.is_valid():
+            form.save()
+            return redirect('manage-products/' + str(product.product_id))
+    else:
+        form = ProductForm(instance=product)
+    return render(request, "create_product.html", {"form": form})
 
 def view_product(request, id):
     product = get_object_or_404(Product, product_id=id)
@@ -75,7 +160,7 @@ def create_customer(request):
         form = CustomerForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect("/customers/new")
+            return redirect("/manage-customers/")
     else:
         form = CustomerForm()
 

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Customer Manager</title>
+    </head>
+    <body>
+        {% include 'includes/header.html' %}
+        
+        <h1>Customer Manager</h1>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Date of Birth</th>
+                <th>News Letter</th>
+                <th></th>
+            </tr>
+            {% for customer in customers %}
+            <tr>
+                <td>{{ customer.customer_id }}</td>
+                <td>{{ customer.first }} {{ customer.middle_initial}} {{ customer.last }}</td>
+                <td>{{ customer.phone }}</td>
+                <td>{{ customer.email }}</td>
+                <td>{{ customer.date_of_birth }}</td>
+                <td>{{ customer.news_letter }}</td>
+                <td><a href="{% url 'view_customer' customer.customer_id %}">view</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <p><a href="{% url 'create_customer' %}">Create New Customer</a></p>
+
+        {% include 'includes/footer.html' %}
+    </body>
+</html>

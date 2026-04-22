@@ -3,7 +3,13 @@ from . import views
 
 urlpatterns = [
     path('employees/', views.employee_list, name='employee_list'),
-    path('customers/new', views.create_customer, name='create_customer'),
+    path('manage-customers/new', views.create_customer, name='create_customer'),
+    path('manage-customers/', views.customer_list, name='customer_list'),
+    path('manage-customers/<int:id>', views.view_customer, name='view_customer'),
+    path('manage-customers/edit/<int:id>', views.edit_customer, name='edit_customer'),
+    path('manage-customers/student/<int:id>', views.view_student, name='view_student'),
+    path('manage-customers/student/new/<int:id>', views.create_student, name='create_student'),
+    path('manage-customers/student/edit/<int:id>', views.edit_student, name='edit_student'),
     path('repairs/', views.repair_list, name='repair_list'),
     path('repairs/new', views.create_repair, name='create_repair'),
     path('products/', views.product_list, name='product_list'),
@@ -16,9 +22,12 @@ urlpatterns = [
     path('employees/new-technician', views.create_technician, name='create_technician'),
     path('manage-products', views.manage_products, name='manage_products'),
     path('manage-products/suppliers', views.supplier_list, name='supplier_list'),
+    path('manage-products/suppliers/<int:id>', views.view_supplier, name='view_supplier'),
+    path('manage-products/suppliers/edit/<int:id>', views.edit_supplier, name='edit_supplier'),
     path('manage-products/new', views.create_product, name='create_product'),
     path('manage-products/suppliers/new', views.create_supplier, name='create_supplier'),
     path('manage-products/<int:id>', views.view_product, name='view_product'),
-    path('manage-products/new-restock-order', views.create_restock_order, name='create_restock_order'),
+    path('manage-products/edit/<int:id>', views.edit_product, name='edit_product'),
+    path('manage-products/new-restock-order/<int:id>', views.create_restock_order, name='create_restock_order'),
     path('manage-products/restock-orders', views.restock_order_list, name='restock_order_list'),
 ]

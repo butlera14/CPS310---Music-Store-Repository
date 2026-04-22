@@ -29,12 +29,17 @@
             {{ form.email }}
             {{ form.email.errors }}
 
+            <label>Date of Birth</label>
+            {{ form.date_of_birth }}
+
             <label>News Letter</label>
             {{ form.news_letter }}
 
-            <button type="submit">Create Customer</button>
+            <button type="submit">Save</button>
 
         </form>
+
+        <p><a href="{% url 'customer_list' %}">Back</a></p>
         {% include "includes/footer.html" %}
     </body>
 </html>

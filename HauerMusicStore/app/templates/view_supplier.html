@@ -7,7 +7,39 @@
         {% include 'includes/header.html' %}
         
         <h1>{{ supplier.name }}</h1>
+        <p>Supplier ID: {{ supplier.supplier_id }}</p>
+        <p>Name: {{ supplier.name }}</p>
+        <p>Email: {{ supplier.email }}</p>
+        <p>Phone: {{ supplier.phone }}</p>
+        <p>Description: {{ supplier.description }}</p>
+        <p>Status: {{ supplier.status }}</p>
 
+        {% if products %}
+        <h2>Products</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Status</th>
+            </tr>
+            {% for product in products %}
+
+            <tr>
+                <td>{{ product.product_id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.price }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ product.status }}</td>
+            </tr>
+
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        <p><a href="{% url 'edit_supplier' supplier.supplier_id %}">Edit</a></p>
+        <p><a href="{% url 'supplier_list' %}">Back</a></p>
         {% include 'includes/footer.html' %}
     </body>
 </html>

@@ -179,8 +179,6 @@ class Cashier(models.Model):
         db_table = 'cashiers'
 
 
-
-
 class Technician(models.Model):
     STATUS_CHOICES = [
         ("active", "Active"),
@@ -354,7 +352,7 @@ class Student(models.Model):
     end_date = models.DateField(blank=True, null=True)
     instrument = models.TextField(blank=True, null=True)
     start_time = models.TimeField()
-    duration = models.TimeField()
+    duration = models.TextField()
     discount = models.DecimalField(blank=True, null=True, max_digits=5, decimal_places=2)
     status = models.TextField(choices=STATUS_CHOICES, default="active")
 
@@ -395,6 +393,9 @@ class Product(models.Model):
     description = models.TextField()
     quantity = models.IntegerField()
     status = models.TextField(choices=STATUS_CHOICES, default="active")
+
+    def __str__(self):
+        return str(self.name)
 
     class Meta:
         managed = False

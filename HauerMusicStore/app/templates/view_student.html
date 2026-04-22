@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{{ student.customer.first }} {{ student.customer.last }}</title>
+    </head>
+    <body>
+        {% include "includes/header.html" %}
+        <h1>{{ student.customer.first }} {{ student.customer.middle_initial }} {{ student.customer.last }}</h1>
+        <p>Student ID: {{ student.student_id }}</p>
+        <p>Instructor: {{ student.instructor }}</p>
+        <p>Instrument: {{ student.instrument }}</p>
+        <p>Start Date: {{ student.start_date }}</p>
+        <p>End Date: {{ student.end_date }}</p>
+        <p>Start Time: {{ student.start_time }}</p>
+        <p>Duration: {{ student.duration }}</p>
+        <p>Discount: {{ student.discount }}</p>
+        <p>Status: {{ student.status }}</p>
+
+        <p><a href="{% url 'edit_student' student.student_id %}">Edit</a></p>
+        <p><a href="{% url 'view_customer' student.customer_id %}">Back</a></p>
+        {% include "includes/footer.html" %}
+    </body>
+</html>

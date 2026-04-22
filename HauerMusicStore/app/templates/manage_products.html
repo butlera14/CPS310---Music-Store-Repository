@@ -23,7 +23,7 @@
                 <td>{{ product.product_id }}</td>
                 <td>{{ product.name }}</td>
                 <td>{{ product.supplier.name }}</td>
-                <td>{{ product.price }}</td>
+                <td>${{ product.price }}</td>
                 <td>{{ product.quantity }}</td>
                 <td>{{ product.status }}</td>
                 <td><a href="{% url 'view_product' product.product_id %}">view</a></td>

@@ -1,12 +1,38 @@
 from django import forms
 from .models import *
 
+class StudentForm(forms.ModelForm):
+    class Meta:
+        model = Student
+        exclude = ["customer"]
+        fields = [
+            "customer",
+            "instructor",
+            "start_date",
+            "end_date",
+            "start_time",
+            "duration",
+            "instrument",
+            "discount",
+            "status",
+        ]
+        widgets = {
+            "start_date": forms.DateInput(attrs={"type": "date"}),
+            "end_date": forms.DateInput(attrs={"type": "date"}),
+            "start_time": forms.TimeInput(attrs={"type": "time"})
+            
+        }
+    
+    def clean(self):
+        cleaned_data = super().clean()
+        return cleaned_data
+
 class RestockOrderForm(forms.ModelForm):
     class Meta:
         model = RestockOrder
+        exclude = ["product"]
         fields = [
             "product",
-            "supplier",
             "date",
             "quantity",
             "details",
@@ -14,7 +40,7 @@ class RestockOrderForm(forms.ModelForm):
         ]
         widgets = {
             "quantity": forms.NumberInput(attrs={"min": 0, "step": "1"}),
-            "date": forms.DateInput()
+            "date": forms.DateInput(attrs={"type": "date"})
         }
     
     def clean(self):
@@ -265,17 +291,25 @@ class CustomerForm(forms.ModelForm):
             "last",
             "phone",
             "email",
+            "date_of_birth",
             "news_letter",
         ]
+        widgets = {
+            "date_of_birth": forms.DateInput(attrs={"type": "date"})
+        }
 
     def clean_middle_initial(self):
         middle_inital = self.cleaned_data.get("middle_initial")
-        if len(middle_inital) != 1:
+        if len(middle_inital) > 1:
             raise forms.ValidationError("Middle initial must be 1 character")
         return str.upper(middle_inital)
     
     def clean_phone(self):
         phone = self.cleaned_data.get("phone")
+        phone = phone.replace("(", "")
+        phone = phone.replace(")", "")
+        phone = phone.replace("-", "")
+        phone = phone.replace(" ", "")
 
         if not phone.isdigit():
             raise forms.ValidationError("Phone must only contain numbers and parentheses and dashes")
