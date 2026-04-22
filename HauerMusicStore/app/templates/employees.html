@@ -7,20 +7,33 @@
         {% include "includes/header.html" %}
 
         <h1>Employee List</h1>
+        <p><a href="{% url 'employee_list' %}?filter=all">All</a></p>
+        <p><a href="{% url 'employee_list' %}?filter=instructor">Instructors</a></p>
+        <p><a href="{% url 'employee_list' %}?filter=cashier">Cashiers</a></p>
+        <p><a href="{% url 'employee_list' %}?filter=restocker">Restockers</a></p>
+        <p><a href="{% url 'employee_list' %}?filter=technician">Technician</a></p>
         <table>
             <tr>
                 <th>Employee ID</th>
                 <th>Name</th>
                 <th>Status</th>
+                <th></th>
             </tr>
             {% for employee in employees %}
             <tr>
                 <td>{{ employee.employee_id}}</td>
                 <td>{{ employee.first }} {{ employee.middle_initial }} {{ employee.last }}</td>
                 <td>{{ employee.status}}</td>
+                <td><a href="{% url 'view_employee' employee.employee_id %}">view</a></td>
             </tr>
             {% endfor %}
         </table>
+
+        <p><a href="{% url 'create_employee' %}">Create New Employee</a></p>
+        <p><a href="{% url 'create_instructor' %}">Create New Instructor</a></p>
+        <p><a href="{% url 'create_cashier' %}">Create New Cashier</a></p>
+        <p><a href="{% url 'create_restocker' %}">Create New Restocker</a></p>
+        <p><a href="{% url 'create_technician' %}">Create New Technician</a></p>
 
         {% include "includes/footer.html" %}
     </body>
