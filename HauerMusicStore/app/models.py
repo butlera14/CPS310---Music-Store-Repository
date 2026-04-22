@@ -375,6 +375,9 @@ class Supplier(models.Model):
     description = models.TextField(blank=True, null=True)
     status = models.TextField(choices=STATUS_CHOICES, default="active")
 
+    def __str__(self):
+        return str(self.name)
+    
     class Meta:
         managed = False
         db_table = 'suppliers'
@@ -406,6 +409,7 @@ class RestockOrder(models.Model):
     restock_id = models.AutoField(primary_key=True, blank=True, null=False)
     product = models.ForeignKey(Product, models.DO_NOTHING)
     quantity = models.IntegerField()
+    date = models.DateField(null=False)
     details = models.TextField(blank=True, null=True)
     status = models.TextField(choices=STATUS_CHOICES, default="active")
 

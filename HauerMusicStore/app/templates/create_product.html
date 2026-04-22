@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Create Product</title>
+    </head>
+    <body>
+        {% include 'includes/header.html' %}
+        
+        <h1>Create Product</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label>Name:</label>
+            {{ form.name }}
+
+            <label>Supplier:</label>
+            {{ form.supplier }}
+
+            <label>Price:</label>
+            {{ form.price }}
+
+            <label>Description:</label>
+            {{ form.description }}
+
+            <label>Quantity:</label>
+            {{ form.quantity }}
+
+            <label>Status:</label>
+            {{ form.status }}
+
+            <button type="submit">Save</button>
+        </form>
+
+        <p><a href="{% url 'manage_products' %}">Back</a></p>
+
+        {% include 'includes/footer.html' %}
+    </body>
+</html>

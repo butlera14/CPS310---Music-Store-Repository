@@ -14,4 +14,11 @@ urlpatterns = [
     path('employees/new-cashier', views.create_cashier, name='create_cashier'),
     path('employees/new-restocker', views.create_restocker, name='create_restocker'),
     path('employees/new-technician', views.create_technician, name='create_technician'),
+    path('manage-products', views.manage_products, name='manage_products'),
+    path('manage-products/suppliers', views.supplier_list, name='supplier_list'),
+    path('manage-products/new', views.create_product, name='create_product'),
+    path('manage-products/suppliers/new', views.create_supplier, name='create_supplier'),
+    path('manage-products/<int:id>', views.view_product, name='view_product'),
+    path('manage-products/new-restock-order', views.create_restock_order, name='create_restock_order'),
+    path('manage-products/restock-orders', views.restock_order_list, name='restock_order_list'),
 ]

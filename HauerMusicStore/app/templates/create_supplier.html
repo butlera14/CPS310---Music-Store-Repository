@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Create Supplier</title>
+    </head>
+    <body>
+        {% include 'includes/header.html' %}
+        
+        <h1>Create Supplier</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label>Name:</label>
+            {{ form.name }}
+
+            <label>Description:</label>
+            {{ form.description }}
+
+            <label>Phone:</label>
+            {{ form.phone }}
+
+            <label>Email:</label>
+            {{ form.email }}
+
+            <label>Status:</label>
+            {{ form.status }}
+
+            <button type="submit">Save</button>
+        </form>
+
+        <p><a href="{% url 'supplier_list' %}">Back</a></p>
+
+        {% include 'includes/footer.html' %}
+    </body>
+</html>

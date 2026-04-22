@@ -1,6 +1,80 @@
 from django import forms
 from .models import *
 
+class RestockOrderForm(forms.ModelForm):
+    class Meta:
+        model = RestockOrder
+        fields = [
+            "product",
+            "supplier",
+            "date",
+            "quantity",
+            "details",
+            "status",
+        ]
+        widgets = {
+            "quantity": forms.NumberInput(attrs={"min": 0, "step": "1"}),
+            "date": forms.DateInput()
+        }
+    
+    def clean(self):
+        cleaned_data = super().clean()
+        return cleaned_data
+
+
+class ProductForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = [
+            "name",
+            "supplier",
+            "description",
+            "price",
+            "quantity",
+            "status",
+        ]
+        widgets = {
+            "price": forms.NumberInput(attrs={"min": 0, "step": "0.01"}),
+            "quantity": forms.NumberInput(attrs={"min": 0, "step": "1"})
+        }
+    
+    def clean(self):
+        cleaned_data = super().clean()
+        return cleaned_data
+    
+class SupplierForm(forms.ModelForm):
+    class Meta:
+        model = Supplier
+        fields = [
+            "name",
+            "email",
+            "phone",
+            "description",
+            "status"
+        ]
+    def clean_phone(self):
+        phone = self.cleaned_data.get("phone")
+        phone = phone.replace("(", "")
+        phone = phone.replace(")", "")
+        phone = phone.replace("-", "")
+        phone = phone.replace(" ", "")
+
+        if not phone.isdigit():
+            raise forms.ValidationError("Phone must only contain numbers")
+        if len(phone) != 10:
+            raise forms.ValidationError("Phone must be 10 digits")
+        clean_phone = "(" + phone[:3] + ") " + phone[3:6] + "-" + phone[-4:]
+        return clean_phone
+    
+    def clean_name(self):
+        name = self.cleaned_data.get("name")
+        return name[0].upper() + name[1:].lower()
+    
+    def clean(self):
+        cleaned_data = super().clean()
+        return cleaned_data
+
+
 class TechnicianForm(forms.ModelForm):
     class Meta:
         model = Technician

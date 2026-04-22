@@ -3,6 +3,54 @@ from .models import *
 from .forms import *
 
 # Create your views here.
+def restock_order_list(request):
+    orders = RestockOrder.objects.all().order_by("date")
+    return render(request, "restock_orders.html", {"orders": orders})
+
+def create_restock_order(request):
+    if request.method == "POST":
+        form = RestockOrderForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('')
+    else:
+        form = RestockOrderForm()
+    return render(request, 'create_restock_order.html', {"form": form})
+
+def view_product(request, id):
+    product = get_object_or_404(Product, product_id=id)
+    return render(request, "view_product.html", {
+        "product": product, 
+        })
+
+def manage_products(request):
+    products = Product.objects.all()
+    return render(request, 'manage_products.html', {'products': products})
+
+def supplier_list(request):
+    suppliers = Supplier.objects.all()
+    return render(request, 'manage_suppliers.html', {'suppliers': suppliers})
+
+def create_product(request):
+    if request.method == "POST":
+        form = ProductForm(request.POST)
+        if form.is_valid():
+            product = form.save()
+            return redirect('/manage-products/' + str(product.product_id), product_id=id)
+    else:
+        form = ProductForm()
+    return render(request, 'create_product.html', {"form": form})
+
+def create_supplier(request):
+    if request.method == "POST":
+        form = SupplierForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('/manage-products/suppliers')
+    else:
+        form = SupplierForm()
+    return render(request, 'create_supplier.html', {"form": form})
+
 def employee_list(request):
     filter = request.GET.get("filter")
     match filter:

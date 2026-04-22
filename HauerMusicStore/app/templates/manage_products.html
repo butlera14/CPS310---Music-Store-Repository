@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Product Manager</title>
+    </head>
+    <body>
+        {% include 'includes/header.html' %}
+        
+        <h1>Product Manager</h1>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Supplier</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.product_id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.supplier.name }}</td>
+                <td>{{ product.price }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ product.status }}</td>
+                <td><a href="{% url 'view_product' product.product_id %}">view</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <p><a href="{% url 'create_product' %}">Register New Product</a></p>
+        <p><a href="{% url 'restock_order_list' %}">Restock Order Log</a></p>
+        <p><a href="{% url 'supplier_list' %}">Manage Suppliers</a></p>
+
+        {% include 'includes/footer.html' %}
+    </body>
+</html>
