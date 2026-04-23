@@ -390,14 +390,21 @@ class Supplier(models.Model):
         managed = False
         db_table = 'suppliers'
 
-class InstrumentCategory(models.Model):
+class Category(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
+    category_id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=100)
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
     def __str__(self):
         return self.name
 
     class Meta:
-        verbose_name_plural = "Instrument categories"
+        managed = False
+        db_table = 'category'
 
 class Product(models.Model):
     STATUS_CHOICES = [
@@ -406,17 +413,12 @@ class Product(models.Model):
     ]
     product_id = models.AutoField(primary_key=True, blank=True, null=False)
     supplier = models.ForeignKey(Supplier, models.PROTECT)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, null=False, blank=False)
     name = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField()
     quantity = models.IntegerField()
     status = models.TextField(choices=STATUS_CHOICES, default="active")
-    category = models.ForeignKey(
-        InstrumentCategory,
-        on_delete=models.CASCADE,
-        null=True,
-        blank=True
-    )
 
     def __str__(self):
         return str(self.name)

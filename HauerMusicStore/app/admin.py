@@ -1,6 +1,5 @@
 from django.contrib import admin
 from .models import *
-from .models import InstrumentCategory
 
 # Register your models here.
 admin.site.register(Student)
@@ -20,4 +19,4 @@ admin.site.register(Supplier)
 admin.site.register(Technician)
 admin.site.register(TransactionItem)
 admin.site.register(Transaction)
-admin.site.register(InstrumentCategory)
+admin.site.register(Category)

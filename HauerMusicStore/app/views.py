@@ -338,11 +338,11 @@ def create_technician(request):
     return render(request, "create_technician.html", {"form": form})
 
 def category_list(request):
-    categories = InstrumentCategory.objects.all()
+    categories = Category.objects.all()
     return render(request, 'categories.html', {'categories': categories})
 
 def category_products(request, category_id):
-    category = InstrumentCategory.objects.get(id=category_id)
+    category = Category.objects.get(id=category_id)
     products = Product.objects.filter(category=category)
 
     return render(request, 'category_products.html', {

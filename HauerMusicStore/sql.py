@@ -12,13 +12,11 @@ def main():
         print("Failed to connect to the database.")
         return
     
-
     cursor.execute("""
-        ALTER TABLE restock_orders ADD date TEXT NOT NULL;
+        ALTER TABLE category DROP column INTEGER
     """)
     
     conn.commit()
-    conn.close()
-    cursor.close()
+    print("Database Updated")
     
 main()
