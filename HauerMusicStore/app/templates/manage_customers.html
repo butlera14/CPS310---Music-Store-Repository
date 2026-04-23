@@ -5,7 +5,7 @@
     </head>
     <body>
         {% include 'includes/header.html' %}
-        
+
         <h1>Customer Manager</h1>
 
         <table>
@@ -36,3 +36,19 @@
         {% include 'includes/footer.html' %}
     </body>
 </html>
+<style>
+    table {
+        width: auto;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    th, td{
+        text-align: left;
+        border: 1px solid black;
+        padding: 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+</style>
