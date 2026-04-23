@@ -22,7 +22,7 @@
             {% for employee in employees %}
             <tr>
                 <td>{{ employee.employee_id}}</td>
-                <td>{{ employee.first }} {{ employee.middle_initial }} {{ employee.last }}</td>
+                <td>{{ employee }}</td>
                 <td>{{ employee.status}}</td>
                 <td><a href="{% url 'view_employee' employee.employee_id %}">view</a></td>
             </tr>

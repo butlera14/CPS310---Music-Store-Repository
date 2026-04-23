@@ -90,6 +90,11 @@ class Customer(models.Model):
     news_letter = models.IntegerField()
     status = models.TextField(choices=STATUS_CHOICES, default="active")
 
+    def __str__(self):
+        if self.middle_initial:
+            return str(self.first + " " + self.middle_initial + " " + self.last)
+        return str(self.first + " " + self.last)
+    
     class Meta:
         managed = False
         db_table = 'customers'
@@ -159,7 +164,9 @@ class Employee(models.Model):
         db_table = 'employees'
     
     def __str__(self):
-        return self.first + " " + self.middle_initial + " " + self.last
+        if self.middle_initial:
+            return self.first + " " + self.middle_initial + " " + self.last
+        return self.first + " " + self.last
 
 
 class Cashier(models.Model):
@@ -298,7 +305,7 @@ class Repair(models.Model):
     brand = models.TextField(blank=True, null=True)
     problem_description = models.TextField(blank=True, null=True)
     repair_summary = models.TextField(blank=True, null=True)
-    labor_hours = models.FloatField(blank=True, null=True)
+    labor_hours = models.FloatField(blank=True, null=True, default=0)
     status = models.TextField(choices=STATUS_CHOICES, default="active")
 
     class Meta:
@@ -356,6 +363,9 @@ class Student(models.Model):
     discount = models.DecimalField(blank=True, null=True, max_digits=5, decimal_places=2)
     status = models.TextField(choices=STATUS_CHOICES, default="active")
 
+    def __str__(self):
+        return str(self.customer)
+    
     class Meta:
         managed = False
         db_table = 'students'

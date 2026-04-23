@@ -1,29 +1,33 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Repairs</title>
+        <title>Repair Manager</title>
     </head>
     <body>
         {% include "includes/header.html" %}
-        <h1>Active Repairs</h1>
+        <h1>Repair Manager</h1>
         <table>
             <tr>
                 <th>Repair ID</th>
                 <th>Date</th>
                 <th>Customer</th>
+                <th>Instrument</th>
                 <th>Status</th>
+                <th></th>
             </tr>
             {% for repair in repairs %}
             <tr>
                 <td>{{ repair.repair_id}}</td>
                 <td>{{ repair.date}}</td>
-                <td>{{ repair.customer.first }} {{ repair.customer.middle_initial }} {{ repair.customer.last }} </td>
+                <td>{{ repair.customer }} </td>
+                <td>{{ repair.instrument_name }}</td>
                 <td>{{ repair.status}}</td>
+                <td><a href="{% url 'view_repair' repair.repair_id %}">view</a></td>
             </tr>
             {% endfor %}
         </table>
 
-        <a href="/repairs/new">Create new Repair</a>
+        <a href="new">Create new Repair</a>
         {% include "includes/footer.html" %}
     </body>
 </html>

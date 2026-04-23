@@ -208,7 +208,7 @@ class EmployeeForm(forms.ModelForm):
     
     def clean_middle_initial(self):
         middle_inital = self.cleaned_data.get("middle_initial")
-        if len(middle_inital) != 1:
+        if len(middle_inital) > 1:
             raise forms.ValidationError("Middle initial must be 1 character")
         return str.upper(middle_inital)
     
@@ -277,6 +277,9 @@ class RepairForm(forms.ModelForm):
             "labor_hours",
             "status",
         ]
+        widgets = {
+            "date": forms.DateInput(attrs={"type": "date"})
+        }
     
     def clean(self):
         cleaned_data = super().clean()

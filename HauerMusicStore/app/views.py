@@ -140,13 +140,13 @@ def employee_list(request):
     filter = request.GET.get("filter")
     match filter:
         case 'instructor':
-            employees = Employee.objects.filter(instructor__isnull=False)
+            employees = Employee.objects.filter(instructor__isnull=False, instructor__status="active")
         case 'restocker':
-            employees = Employee.objects.filter(restocker__isnull=False)
+            employees = Employee.objects.filter(restocker__isnull=False, restocker__status="active")
         case 'cashier':
-            employees = Employee.objects.filter(cashier__isnull=False)
+            employees = Employee.objects.filter(cashier__isnull=False, cashier__status="active")
         case 'technician':
-            employees = Employee.objects.filter(technician__isnull=False)
+            employees = Employee.objects.filter(technician__isnull=False, technician__status="active")
         case _:
             employees = Employee.objects.all()
     return render(request, 'employees.html', {'employees': employees})
@@ -168,18 +168,35 @@ def create_customer(request):
 
 def repair_list(request):
     repairs = Repair.objects.all().filter(status='active').order_by('date')
-    return render(request, "view_repairs.html", {'repairs': repairs})
+    return render(request, "manage_repairs.html", {'repairs': repairs})
 
 def create_repair(request):
     if request.method == "POST":
         form = RepairForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect("/repairs/new")
+            return redirect("/manage-repairs")
     else:
         form = RepairForm()
 
     return render(request, "create_repair.html", {"form": form})
+
+def edit_repair(request, id):
+    repair = get_object_or_404(Repair, repair_id=id)
+    if request.method == "POST":
+        form = RepairForm(request.POST, instance=repair)
+        if form.is_valid():
+            form.save()
+            return redirect("/manage-repairs")
+    else:
+        form = RepairForm(instance=repair)
+
+    return render(request, "create_repair.html", {"form": form})
+
+
+def view_repair(request, id):
+    repair = get_object_or_404(Repair, repair_id=id)
+    return render(request, "view_repair.html", {"repair": repair})
 
 def create_employee(request):
     if request.method == "POST":

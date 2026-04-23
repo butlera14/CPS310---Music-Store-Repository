@@ -21,11 +21,11 @@
             {% for customer in customers %}
             <tr>
                 <td>{{ customer.customer_id }}</td>
-                <td>{{ customer.first }} {{ customer.middle_initial}} {{ customer.last }}</td>
+                <td>{{ customer }}</td>
                 <td>{{ customer.phone }}</td>
                 <td>{{ customer.email }}</td>
                 <td>{{ customer.date_of_birth }}</td>
-                <td>{{ customer.news_letter }}</td>
+                <td>{% if customer.news_letter == 1 %} Yes {% else %} No {% endif %}</td>
                 <td><a href="{% url 'view_customer' customer.customer_id %}">view</a></td>
             </tr>
             {% endfor %}

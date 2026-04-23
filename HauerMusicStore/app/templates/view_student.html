@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>{{ student.customer.first }} {{ student.customer.last }}</title>
+        <title>{{ student }}</title>
     </head>
     <body>
         {% include "includes/header.html" %}
-        <h1>{{ student.customer.first }} {{ student.customer.middle_initial }} {{ student.customer.last }}</h1>
+        <h1>{{ student }}</h1>
         <p>Student ID: {{ student.student_id }}</p>
         <p>Instructor: {{ student.instructor }}</p>
         <p>Instrument: {{ student.instrument }}</p>

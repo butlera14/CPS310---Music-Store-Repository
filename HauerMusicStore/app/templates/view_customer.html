@@ -13,7 +13,7 @@
         <p>Email: {{ customer.email }}</p>
         <p>Phone: {{ customer.phone }}</p>
         <p>Date Of Birth: {{ customer.date_of_birth }}</p>
-        <p>News Letter: {{ customer.news_letter }}</p>
+        <p>News Letter: {% if customer.news_letter == 1 %} Yes {% else %} No {% endif %}</p>
         <p>Status: {{ customer.status }}</p>
 
         {% if students %}
