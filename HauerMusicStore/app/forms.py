@@ -20,9 +20,9 @@ class StudentForm(forms.ModelForm):
             "start_date": forms.DateInput(attrs={"type": "date"}),
             "end_date": forms.DateInput(attrs={"type": "date"}),
             "start_time": forms.TimeInput(attrs={"type": "time"})
-            
+
         }
-    
+
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
@@ -42,7 +42,7 @@ class RestockOrderForm(forms.ModelForm):
             "quantity": forms.NumberInput(attrs={"min": 0, "step": "1"}),
             "date": forms.DateInput(attrs={"type": "date"})
         }
-    
+
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
@@ -54,6 +54,7 @@ class ProductForm(forms.ModelForm):
         fields = [
             "name",
             "supplier",
+            "category",
             "description",
             "price",
             "quantity",
@@ -63,11 +64,11 @@ class ProductForm(forms.ModelForm):
             "price": forms.NumberInput(attrs={"min": 0, "step": "0.01"}),
             "quantity": forms.NumberInput(attrs={"min": 0, "step": "1"})
         }
-    
+
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
-    
+
 class SupplierForm(forms.ModelForm):
     class Meta:
         model = Supplier
@@ -91,11 +92,11 @@ class SupplierForm(forms.ModelForm):
             raise forms.ValidationError("Phone must be 10 digits")
         clean_phone = "(" + phone[:3] + ") " + phone[3:6] + "-" + phone[-4:]
         return clean_phone
-    
+
     def clean_name(self):
         name = self.cleaned_data.get("name")
         return name[0].upper() + name[1:].lower()
-    
+
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
@@ -109,7 +110,7 @@ class TechnicianForm(forms.ModelForm):
             "specialty",
             "status",
         ]
-    
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -117,7 +118,7 @@ class TechnicianForm(forms.ModelForm):
             status="active",
             technician__isnull=True
         )
-    
+
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
@@ -129,7 +130,7 @@ class RestockerForm(forms.ModelForm):
             "employee",
             "status",
         ]
-    
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -137,7 +138,7 @@ class RestockerForm(forms.ModelForm):
             status="active",
             restocker__isnull=True
         )
-    
+
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
@@ -150,7 +151,7 @@ class CashierForm(forms.ModelForm):
             "register_password",
             "status",
         ]
-    
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -158,7 +159,7 @@ class CashierForm(forms.ModelForm):
             status="active",
             cashier__isnull=True
         )
-    
+
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
@@ -183,7 +184,7 @@ class InstructorForm(forms.ModelForm):
             status="active",
             instructor__isnull=True
         )
-    
+
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
@@ -205,13 +206,13 @@ class EmployeeForm(forms.ModelForm):
             "date_of_birth": forms.DateInput(attrs={"type": "date"}),
             "hourly_rate": forms.NumberInput(attrs={"min": 0, "step": "0.01"})
         }
-    
+
     def clean_middle_initial(self):
         middle_inital = self.cleaned_data.get("middle_initial")
         if len(middle_inital) > 1:
             raise forms.ValidationError("Middle initial must be 1 character")
         return str.upper(middle_inital)
-    
+
     def clean_phone(self):
         phone = self.cleaned_data.get("phone")
         phone = phone.replace("(", "")
@@ -225,40 +226,40 @@ class EmployeeForm(forms.ModelForm):
             raise forms.ValidationError("Phone must be 10 digits")
         clean_phone = "(" + phone[:3] + ") " + phone[3:6] + "-" + phone[-4:]
         return clean_phone
-    
+
     def clean_first(self):
         first = self.cleaned_data.get("first")
 
         if not first:
             raise forms.ValidationError("First name required")
-        
+
         return first[0].upper() + first[1:].lower()
-    
+
     def clean_last(self):
         last = self.cleaned_data.get("last")
 
         if not last:
             raise forms.ValidationError("First name required")
-        
+
         return last[0].upper() + last[1:].lower()
-    
+
     def clean_email(self):
         email = self.cleaned_data.get("email")
 
         if not "@" in email:
             raise forms.ValidationError("Email must contain \"@\"")
-        
+
         return email
-    
+
     def clean_hourly_rate(self):
         hourly_rate = self.cleaned_data.get("hourly_rate")
         if hourly_rate < 0:
             raise forms.ValidationError("Hourly rate must be positive")
         return hourly_rate
-    
+
     def clean(self):
         cleaned_data = super().clean()
-        
+
         return cleaned_data
 
 
@@ -280,7 +281,7 @@ class RepairForm(forms.ModelForm):
         widgets = {
             "date": forms.DateInput(attrs={"type": "date"})
         }
-    
+
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data

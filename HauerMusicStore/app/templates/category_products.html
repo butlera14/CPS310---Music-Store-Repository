@@ -1,0 +1,5 @@
+<ht>{{ category.name }}</ht>
+
+{% for product in products %}
+    {{ product.name }} - ${{ product.price }}<br>
+{% endfor %}

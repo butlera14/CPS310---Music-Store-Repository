@@ -83,7 +83,7 @@ def edit_supplier(request, id):
 
     if request.method == "POST":
         form = SupplierForm(request.POST, instance=supplier)
-        
+
         if form.is_valid():
             supplier = form.save()
             return redirect("/manage-products/suppliers/" + str(supplier.supplier_id), supplier_id=id)
@@ -105,7 +105,7 @@ def edit_product(request, id):
 def view_product(request, id):
     product = get_object_or_404(Product, product_id=id)
     return render(request, "view_product.html", {
-        "product": product, 
+        "product": product,
         })
 
 def manage_products(request):
@@ -230,9 +230,9 @@ def view_employee(request, id):
     restocker = getattr(employee, "restocker", None)
     technician = getattr(employee, "technician", None)
     return render(request, "view_employee.html", {
-        "employee": employee, 
+        "employee": employee,
         "instructor": instructor,
-        "technician": technician, 
+        "technician": technician,
         "cashier": cashier,
         "restocker": restocker
         })
@@ -256,7 +256,7 @@ def edit_employee(request, id):
                 instructor_obj = instructor_form.save(commit=False)
                 instructor_obj.employee = employee
                 instructor_obj.save()
-            
+
             if cashier_form and cashier_form.is_valid():
                 cashier_obj = cashier_form.save(commit=False)
                 cashier_obj.employee = employee
@@ -271,7 +271,7 @@ def edit_employee(request, id):
                 technician_obj = technician_form.save(commit=False)
                 technician_obj.employee = employee
                 technician_obj.save()
-            
+
             return redirect("/employees/" + str(employee.employee_id), employee_id=id)
     else:
         form = EmployeeForm(instance=employee, prefix="employee")
@@ -281,15 +281,15 @@ def edit_employee(request, id):
         technician_form = TechnicianForm(instance=technician, prefix="technician")
 
     return render(request, "create_employee.html", {
-        "form": form, 
+        "form": form,
         "instructor_form": instructor_form,
         "cashier_form": cashier_form,
         "restocker_form": restocker_form,
         "technician_form": technician_form,
-        "employee": employee, 
-        "instructor": instructor, 
-        "restocker": restocker, 
-        "cashier": cashier, 
+        "employee": employee,
+        "instructor": instructor,
+        "restocker": restocker,
+        "cashier": cashier,
         "technician": technician,
     })
 
@@ -336,3 +336,16 @@ def create_technician(request):
         form = TechnicianForm()
 
     return render(request, "create_technician.html", {"form": form})
+
+def category_list(request):
+    categories = InstrumentCategory.objects.all()
+    return render(request, 'categories.html', {'categories': categories})
+
+def category_products(request, category_id):
+    category = InstrumentCategory.objects.get(id=category_id)
+    products = Product.objects.filter(category=category)
+
+    return render(request, 'category_products.html', {
+        'category': category,
+        'products': products
+    })

@@ -33,4 +33,6 @@ urlpatterns = [
     path('manage-products/new-restock-order/<int:id>', views.create_restock_order, name='create_restock_order'),
     path('manage-products/restock-orders', views.restock_order_list, name='restock_order_list'),
     path('add-to-cart/<int:product_id>/', views.add_to_cart, name='add_to_cart'),
+    path('categories/', views.category_list, name='category_list'),
+    path('categories/<int:category_id>/', views.category_products, name='category_products'),
 ]

@@ -94,7 +94,7 @@ class Customer(models.Model):
         if self.middle_initial:
             return str(self.first + " " + self.middle_initial + " " + self.last)
         return str(self.first + " " + self.last)
-    
+
     class Meta:
         managed = False
         db_table = 'customers'
@@ -162,7 +162,7 @@ class Employee(models.Model):
     class Meta:
         managed = False
         db_table = 'employees'
-    
+
     def __str__(self):
         if self.middle_initial:
             return self.first + " " + self.middle_initial + " " + self.last
@@ -180,7 +180,7 @@ class Cashier(models.Model):
 
     def __str__(self):
         return str(self.employee)
-    
+
     class Meta:
         managed = False
         db_table = 'cashiers'
@@ -365,7 +365,7 @@ class Student(models.Model):
 
     def __str__(self):
         return str(self.customer)
-    
+
     class Meta:
         managed = False
         db_table = 'students'
@@ -385,11 +385,19 @@ class Supplier(models.Model):
 
     def __str__(self):
         return str(self.name)
-    
+
     class Meta:
         managed = False
         db_table = 'suppliers'
 
+class InstrumentCategory(models.Model):
+    name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name_plural = "Instrument categories"
 
 class Product(models.Model):
     STATUS_CHOICES = [
@@ -403,6 +411,12 @@ class Product(models.Model):
     description = models.TextField()
     quantity = models.IntegerField()
     status = models.TextField(choices=STATUS_CHOICES, default="active")
+    category = models.ForeignKey(
+        InstrumentCategory,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return str(self.name)
@@ -484,3 +498,4 @@ class TransactionItem(models.Model):
     class Meta:
         managed = False
         db_table = 'transaction_items'
+
