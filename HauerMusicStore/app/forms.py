@@ -298,6 +298,10 @@ class CustomerForm(forms.ModelForm):
             "news_letter",
         ]
         widgets = {
+            "first": forms.TextInput(),
+            "middle_initial": forms.TextInput(),
+            "last": forms.TextInput(),
+            "phone": forms.TextInput(),
             "date_of_birth": forms.DateInput(attrs={"type": "date"})
         }
 
@@ -306,7 +310,7 @@ class CustomerForm(forms.ModelForm):
         if len(middle_inital) > 1:
             raise forms.ValidationError("Middle initial must be 1 character")
         return str.upper(middle_inital)
-    
+
     def clean_phone(self):
         phone = self.cleaned_data.get("phone")
         phone = phone.replace("(", "")
@@ -320,32 +324,32 @@ class CustomerForm(forms.ModelForm):
             raise forms.ValidationError("Phone must be 10 digits")
         clean_phone = "(" + phone[:3] + ") " + phone[3:6] + "-" + phone[-4:]
         return clean_phone
-    
+
     def clean_first(self):
         first = self.cleaned_data.get("first")
 
         if not first:
             raise forms.ValidationError("First name required")
-        
+
         return first[0].upper() + first[1:].lower()
-    
+
     def clean_last(self):
         last = self.cleaned_data.get("last")
 
         if not last:
             raise forms.ValidationError("First name required")
-        
+
         return last[0].upper() + last[1:].lower()
-    
+
     def clean_email(self):
         email = self.cleaned_data.get("email")
 
         if not "@" in email:
             raise forms.ValidationError("Email must contain \"@\"")
-        
+
         return email
 
-    
+
     def clean(self):
         cleaned_data = super().clean()
 
@@ -354,7 +358,7 @@ class CustomerForm(forms.ModelForm):
 
         if not "@" in email:
             raise forms.ValidationError("Email must contain \"@\"")
-        
+
         if not (news_letter == 0 or news_letter == 1):
             raise forms.ValidationError("Must be 0 (NO) or 1 (YES)")
 

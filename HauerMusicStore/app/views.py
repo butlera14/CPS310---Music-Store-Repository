@@ -153,7 +153,7 @@ def employee_list(request):
 
 def product_list(request):
     products = Product.objects.all()
-    return render(request, 'products.hmtl', {'products': products})
+    return render(request, 'products.html', {'products': products})
 
 def create_customer(request):
     if request.method == "POST":
@@ -180,6 +180,20 @@ def create_repair(request):
         form = RepairForm()
 
     return render(request, "create_repair.html", {"form": form})
+
+def add_to_cart(request, product_id):
+    product = Product.objects.get(product_id=product_id)
+
+    cart = request.session.get("cart", {})
+
+    if str(product_id) in cart:
+        cart[str(product_id)] += 1
+    else:
+        cart[str(product_id)] = 1
+
+    request.session["cart"] = cart
+
+    return redirect("product_list")
 
 def edit_repair(request, id):
     repair = get_object_or_404(Repair, repair_id=id)

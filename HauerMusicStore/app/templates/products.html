@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Products</title>
+    </head>
+    <body>
+        {% include "includes/header.html" %}
+
+        <h1>Product List</h1>
+        <table>
+            <tr>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.product_id}}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>${{ product.price}}</td>
+                <td>
+                    <a href="{% url 'add_to_cart' product.product_id %}">Add to Cart</a>
+                </td>
+                    {% endfor %}
+        </table>
+
+        {% include "includes/footer.html" %}
+    </body>
+</html>
+
+<style>
+    table {
+        width: auto;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    th, td{
+        text-align: left;
+        border: 1px solid black;
+        padding: 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+</style>
+
