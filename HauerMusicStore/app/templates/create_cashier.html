@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Create Cashier</title>
+    </head>
+    <body>
+        {% include "includes/header.html" %}
+
+        <h1>Create Cashier</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label>Employee: </label>
+            {{ form.employee }}
+
+            <label>Register Password: </label>
+            {{ form.register_password }}
+
+            <label>Status: </label>
+            {{ form.status }}
+
+            <button type="submit">Save</button>
+        </form>
+
+        <p><a href="{% url 'employee_list' %}?filter=all">Back</a></p>
+
+        {% include "includes/footer.html" %}
+    </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Create Employee</title>
+    </head>
+    <body>
+        {% include "includes/header.html" %}
+        <h1>Create Employee</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label>First: </label>
+            {{ form.first }}
+
+            <label>Middle Initial: </label>
+            {{ form.middle_initial }}
+            {{ form.middle_initial.errors }}
+
+            <label>Last: </label>
+            {{ form.last }}
+
+            <label>Phone: </label>
+            {{ form.phone }}
+            {{ form.phone.errors }}
+
+            <label>Email: </label>
+            {{ form.email }}
+            {{ form.email.errors }}
+
+            <label>Hourly Rate:</label>
+            {{ form.hourly_rate }}
+            {{ form.hourly_rate.errors }}
+
+            <label>Date of Birth:</label>
+            {{ form.date_of_birth }}
+            {{ form.date_of_birth.errors }}
+
+            <label>Status:</label>
+            {{ form.status }}
+
+            {% if instructor %}
+
+            <label>Instructor:</label>
+
+            <label>Hourly Rate:</label>
+            {{ instructor_form.lesson_rate }}
+            {{ instructor_form.lesson_rate.errors }}
+
+            <label>Bio:</label>
+            {{ instructor_form.bio }}
+
+            <label>Status:</label>
+            {{ instructor_form.status }}
+
+            {% endif %}
+
+            {% if cashier %}
+
+            <label>Cashier:</label>
+
+            <label>Register Password:</label>
+            {{ cashier_form.register_password }}
+
+            <label>Status:</label>
+            {{ cashier_form.status }}
+
+            {% endif %}
+
+            {% if restocker %}
+
+            <label>Restocker:</label>
+
+            <label>Status:</label>
+            {{ restocker_form.status }}
+
+            {% endif %}
+
+            {% if technician %}
+
+            <label>Technician:</label>
+
+            <label>Specialty:</label>
+            {{ technician_form.specialty }}
+
+            <label>Status:</label>
+            {{ technician_form.status }}
+
+            {% endif %}
+
+            <button type="submit">Save</button>
+        </form>
+
+        <p><a href="{% url 'employee_list' %}?filter=all">Back</a></p>
+
+        {% include "includes/footer.html" %}
+    </body>
+</html>

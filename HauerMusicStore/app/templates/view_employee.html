@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>View Employee</title>
+    </head>
+    <body>
+        {% include "includes/header.html" %}
+
+        <h1>{{ employee }}</h1>
+        <p>Employee ID: {{ employee.employee_id }}</p>
+        <p>First Name: {{ employee.first }}</p>
+        <p>Middle Initial: {{ employee.middle_initial }}</p>
+        <p>Last Name: {{ employee.last }}</p>
+        <p>Phone: {{ employee.phone }}</p>
+        <p>Email: {{ employee.email }}</p>
+        <p>Date of Birth: {{ employee.date_of_birth }}</p>
+        <p>Hourly Rate: {{ employee.hourly_rate }}</p>
+        <p>Status: {{ employee.status }}</p>
+
+        {% if instructor %}
+            <h2>Instructor</h2>
+            <p>Bio: {{ instructor.bio }}</p>
+            <p>Lesson Rate: {{ instructor.lesson_rate }}</p>
+            <p>Status: {{ instructor.status }}</p>
+        {% endif %}
+
+        {% if cashier %}
+            <h2>Cashier</h2>
+            <p>Register Password: {{ cashier.register_password }}</p>
+            <p>Status: {{ cashier.status }}</p>
+        {% endif %}
+
+        {% if restocker %}
+            <h2>Restocker</h2>
+            <p>Status: {{ restocker.status }}</p>
+        {% endif %}
+
+        {% if technician %}
+            <h2>Technician</h2>
+            <p>Specialty: {{ technician.specialty }}</p>
+            <p>Status: {{ technician.status }}</p>
+        {% endif %}
+
+        <p><a href="{% url 'edit_employee' employee.employee_id %}">Edit</a></p>
+        <p><a href="{% url 'employee_list' %}?filter=all">Back</a></p>
+
+        {% include "includes/footer.html" %}
+    </body>
+</html>

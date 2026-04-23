@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>View Repair</title>
+    </head>
+    <body>
+        {% include "includes/header.html" %}
+        <h1>View Repair</h1>
+        <p>Repair ID: {{ repair.repair_id }}</p>
+        <p>Technician: {{ repair.technician }}</p>
+        <p>Customer: {{ repair.customer }}</p>
+        <p>Instrument: {{ repair.instrument_name }}</p>
+        <p>Serial Number: {{ repair.serial_number }}</p>
+        <p>Brand: {{ repair.brand }}</p>
+        <p>Problem Description: {{ repair.problem_description }}</p>
+        <p>Repair Summary: {{ repair.repair_summary }}</p>
+        <p>Labor Hours: {{ repair.labor_hours }}</p>
+        <p>Status: {{ repair.status }}</p>
+
+        <p><a href="{% url 'edit_repair' repair.repair_id %}">Edit</a></p>
+        <p><a href="{% url 'repair_list' %}">Back</a></p>
+        {% include "includes/footer.html" %}
+    </body>
+</html>

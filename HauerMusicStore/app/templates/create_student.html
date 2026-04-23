@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Create Student</title>
+    </head>
+    <body>
+        {% include 'includes/header.html' %}
+        
+        <h1>Create Student</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label>Instructor:</label>
+            {{ form.instructor }}
+
+            <label>Instrument:</label>
+            {{ form.instrument }}
+
+            <label>Start Date:</label>
+            {{ form.start_date }}
+
+            <label>End Date:</label>
+            {{ form.end_date }}
+
+            <label>Start Time:</label>
+            {{ form.start_time }}
+
+            <label>Duration:</label>
+            {{ form.duration }}
+
+            <label>Discount:</label>
+            {{ form.discount }}
+
+            <label>Status:</label>
+            {{ form.status }}
+
+            <button type="submit">Save</button>
+        </form>
+
+        <p><a href="{% url 'view_customer' customer.customer_id %}">Back</a></p>
+
+        {% include 'includes/footer.html' %}
+    </body>
+</html>

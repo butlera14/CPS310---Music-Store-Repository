@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Create Instructor</title>
+    </head>
+    <body>
+        {% include "includes/header.html" %}
+
+        <h1>Create Instructor</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <label>Employee: </label>
+            {{ form.employee }}
+
+            <label>Lesson Rate: </label>
+            {{ form.lesson_rate }}
+            {{ form.lesson_rate.errors }}
+
+            <label>Bio: </label>
+            {{ form.bio }}
+
+            <label>Status: </label>
+            {{ form.status }}
+
+            <button type="submit">Save</button>
+        </form>
+
+        <p><a href="{% url 'employee_list' %}?filter=all">Back</a></p>
+
+        {% include "includes/footer.html" %}
+    </body>
+</html>

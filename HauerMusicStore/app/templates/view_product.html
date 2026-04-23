@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{{ product.name }}</title>
+    </head>
+    <body>
+        {% include 'includes/header.html' %}
+        
+        <h1>{{ product.name }}</h1>
+
+        <p>Product ID: {{ product.product_id }}</p>
+        <p>Name: {{ product.name }}</p>
+        <p>Supplier: {{ product.supplier.name }}</p>
+        <p>Stock: {{ product.quantity }}</p>
+        <p>Price: ${{ product.price }}</p>
+        <p>Description: {{ product.description }}</p>
+        <p>Status: {{ product.status }}</p>
+
+        <p><a href="{% url 'create_restock_order' product.product_id %}">Create Restock Order</a></p>
+        <p><a href="{% url 'edit_product' product.product_id %}">Edit</a></p>
+        <p><a href="{% url 'manage_products' %}">Back</a></p>
+
+        {% include 'includes/footer.html' %}
+    </body>
+</html>

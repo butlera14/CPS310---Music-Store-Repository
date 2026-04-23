@@ -76,6 +76,10 @@ class AuthUserUserPermissions(models.Model):
 
 
 class Customer(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     customer_id = models.AutoField(primary_key=True, blank=True, null=False)
     first = models.TextField()
     middle_initial = models.TextField(blank=True, null=True, max_length=1)
@@ -84,8 +88,13 @@ class Customer(models.Model):
     date_of_birth = models.DateField(blank=True, null=True)
     email = models.EmailField()
     news_letter = models.IntegerField()
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
+    def __str__(self):
+        if self.middle_initial:
+            return str(self.first + " " + self.middle_initial + " " + self.last)
+        return str(self.first + " " + self.last)
+    
     class Meta:
         managed = False
         db_table = 'customers'
@@ -136,6 +145,10 @@ class DjangoSession(models.Model):
 
 
 class Employee(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     employee_id = models.AutoField(primary_key=True, blank=True, null=False)
     first = models.TextField()
     middle_initial = models.TextField(blank=True, null=True, max_length=1)
@@ -144,29 +157,46 @@ class Employee(models.Model):
     email = models.EmailField()
     date_of_birth = models.DateField()
     hourly_rate = models.DecimalField(max_digits=5, decimal_places=2)
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
     class Meta:
         managed = False
         db_table = 'employees'
+    
+    def __str__(self):
+        if self.middle_initial:
+            return self.first + " " + self.middle_initial + " " + self.last
+        return self.first + " " + self.last
 
 
 class Cashier(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     employee = models.OneToOneField(Employee, models.DO_NOTHING, primary_key=True, blank=True, null=False)
     register_password = models.TextField()
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
+    def __str__(self):
+        return str(self.employee)
+    
     class Meta:
         managed = False
         db_table = 'cashiers'
 
 
-
-
 class Technician(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     employee = models.OneToOneField(Employee, models.DO_NOTHING, primary_key=True, blank=True, null=False)
     specialty = models.TextField()
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
+
+    def __str__(self):
+        return str(self.employee)
 
     class Meta:
         managed = False
@@ -174,10 +204,17 @@ class Technician(models.Model):
 
 
 class Instructor(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     employee = models.OneToOneField(Employee, models.DO_NOTHING, primary_key=True, blank=True, null=False)
     bio = models.TextField()
     lesson_rate = models.DecimalField(max_digits=5, decimal_places=2)
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
+
+    def __str__(self):
+        return str(self.employee)
 
     class Meta:
         managed = False
@@ -185,12 +222,16 @@ class Instructor(models.Model):
 
 
 class GiftCard(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     card_id = models.AutoField(primary_key=True, blank=True, null=False)
     card_number = models.TextField(unique=True, max_length=16)
     card_pin = models.TextField(max_length=6)
     balance = models.DecimalField(max_digits=10, decimal_places=2)
     expiration_date = models.DateField()
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
     class Meta:
         managed = False
@@ -199,9 +240,13 @@ class GiftCard(models.Model):
 
 
 class PracticeRoom(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     room_id = models.AutoField(primary_key=True, blank=True, null=False)
     room_number = models.TextField()
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
     class Meta:
         managed = False
@@ -209,6 +254,10 @@ class PracticeRoom(models.Model):
 
 
 class RegisterSession(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     session_id = models.AutoField(primary_key=True, blank=True, null=False)
 
     cashier = models.ForeignKey(Cashier, on_delete=models.PROTECT, related_name="sessions")
@@ -216,36 +265,37 @@ class RegisterSession(models.Model):
     date = models.DateField()
     start_time = models.TimeField(auto_now_add=True)
     end_time = models.TimeField(null = True, blank = True)
-
     start_balance = models.DecimalField(max_digits=10, decimal_places=2)
-    end_balance = models.DecimalField(max_digits=10, decimal_places=2, null = True, blank = True)
+    end_balance = models.DecimalField(max_digits=10, decimal_places=2)
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
     expected_balance = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-
-
-    status = models.TextField()
 
     class Meta:
         managed = False
         db_table = 'register_sessions'
 
-    def start_session(self):
-        self.status = "Open"
-        self.expected_balance = self.start_balance
-        self.save()
+    # def start_session(self):
+    #     self.status = "Open"
+    #     self.expected_balance = self.start_balance
+    #     self.save()
 
-    def end_session(self):
-        self.status = "Closed"
-        self.end_time = timezone.now().time()
-        self.end_balance = end_balance
-        self.save()
+    # def end_session(self):
+    #     self.status = "Closed"
+    #     self.end_time = timezone.now().time()
+    #     self.end_balance = end_balance
+    #     self.save()
 
-    def balance_difference(self):
-        if self.end_balance is None:
-            return None
-        return self.end_balance - self.expected_balance
+    # def balance_difference(self):
+    #     if self.end_balance is None:
+    #         return None
+    #     return self.end_balance - self.expected_balance
 
 
 class Repair(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     repair_id = models.AutoField(primary_key=True, blank=True, null=False)
     technician = models.ForeignKey(Technician, models.DO_NOTHING)
     customer = models.ForeignKey(Customer, models.DO_NOTHING)
@@ -255,8 +305,8 @@ class Repair(models.Model):
     brand = models.TextField(blank=True, null=True)
     problem_description = models.TextField(blank=True, null=True)
     repair_summary = models.TextField(blank=True, null=True)
-    labor_hours = models.FloatField(blank=True, null=True)
-    status = models.TextField()
+    labor_hours = models.FloatField(blank=True, null=True, default=0)
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
     class Meta:
         managed = False
@@ -264,13 +314,17 @@ class Repair(models.Model):
 
 
 class Reservation(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     reservation_id = models.AutoField(primary_key=True, blank=True, null=False)
     instructor = models.ForeignKey(Instructor, models.DO_NOTHING)
     room = models.ForeignKey(PracticeRoom, models.DO_NOTHING)
     date = models.DateField()
     start_time = models.TimeField()
     duration = models.TimeField()
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
     class Meta:
         managed = False
@@ -278,8 +332,15 @@ class Reservation(models.Model):
 
 
 class Restocker(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     employee = models.OneToOneField(Employee, models.DO_NOTHING, primary_key=True, blank=True, null=False)
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
+
+    def __str__(self):
+        return str(self.employee)
 
     class Meta:
         managed = False
@@ -287,6 +348,10 @@ class Restocker(models.Model):
 
 
 class Student(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     student_id = models.AutoField(primary_key=True, blank=True, null=False)
     customer = models.ForeignKey(Customer, models.DO_NOTHING)
     instructor = models.ForeignKey(Instructor, models.DO_NOTHING)
@@ -294,36 +359,53 @@ class Student(models.Model):
     end_date = models.DateField(blank=True, null=True)
     instrument = models.TextField(blank=True, null=True)
     start_time = models.TimeField()
-    duration = models.TimeField()
+    duration = models.TextField()
     discount = models.DecimalField(blank=True, null=True, max_digits=5, decimal_places=2)
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
+    def __str__(self):
+        return str(self.customer)
+    
     class Meta:
         managed = False
         db_table = 'students'
 
 
 class Supplier(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     supplier_id = models.AutoField(primary_key=True, blank=True, null=False)
     name = models.TextField()
     email = models.EmailField(blank=True, null=True)
     phone = models.TextField(blank=True, null=True)
     description = models.TextField(blank=True, null=True)
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
+    def __str__(self):
+        return str(self.name)
+    
     class Meta:
         managed = False
         db_table = 'suppliers'
 
 
 class Product(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     product_id = models.AutoField(primary_key=True, blank=True, null=False)
     supplier = models.ForeignKey(Supplier, models.PROTECT)
     name = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField()
     quantity = models.IntegerField()
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
+
+    def __str__(self):
+        return str(self.name)
 
     class Meta:
         managed = False
@@ -331,11 +413,16 @@ class Product(models.Model):
 
 
 class RestockOrder(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     restock_id = models.AutoField(primary_key=True, blank=True, null=False)
     product = models.ForeignKey(Product, models.DO_NOTHING)
     quantity = models.IntegerField()
+    date = models.DateField(null=False)
     details = models.TextField(blank=True, null=True)
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
     class Meta:
         managed = False
@@ -343,49 +430,56 @@ class RestockOrder(models.Model):
 
 
 class Transaction(models.Model):
-    transaction_id = models.AutoField(primary_key = True, blank = True, null = False)
-    cashier = models.ForeignKey(Cashier, on_delete=models.PROTECT, related_name="transactions")
-    date = models.DateField(auto_now_add=True)
-    status = models.TextField()
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
+    transaction_id = models.AutoField(primary_key=True, blank=True, null=False)
+    cashier = models.ForeignKey(Cashier, models.DO_NOTHING)
+    date = models.DateField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
     class Meta:
         managed = False
         db_table = 'transactions'
 
-    def checkout(self, items, payment_type):
-        total = 0
+    # def checkout(self, items, payment_type):
+    #     total = 0
 
-        for item in items:
-            product = item["product"]
-            qty = item["quantity"]
+    #     for item in items:
+    #         product = item["product"]
+    #         qty = item["quantity"]
 
-            TransactionItem.objects.create(transaction=self, product=product, quantity=qty, status = "active")
+    #         TransactionItem.objects.create(transaction=self, product=product, quantity=qty, status = "active")
 
-            total += qty * product.price
+    #         total += qty * product.price
 
-            product.quantity -= qty
-            product.save()
+    #         product.quantity -= qty
+    #         product.save()
 
-        self.total_amount = total
-        self.payment_type = payment_type
-        self.save()
+    #     self.total_amount = total
+    #     self.payment_type = payment_type
+    #     self.save()
 
-        if payment_type == "cash":
-            self.session.expected_balance += total
-            self.session.save()
+    #     if payment_type == "cash":
+    #         self.session.expected_balance += total
+    #         self.session.save()
 
-        return self.transaction_id
+    #     return self.transaction_id
 
 
 class TransactionItem(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+    ]
     transaction_item_id = models.AutoField(primary_key=True, blank=True, null=False)
 
     transaction = models.ForeignKey(Transaction, models.PROTECT)
     product = models.ForeignKey(Product, models.PROTECT)
 
     quantity = models.IntegerField()
-
-    status = models.TextField()
+    status = models.TextField(choices=STATUS_CHOICES, default="active")
 
     class Meta:
         managed = False
