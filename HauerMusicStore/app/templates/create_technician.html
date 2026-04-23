@@ -2,6 +2,25 @@
 <html>
     <head>
         <title>Create Technician</title>
+        <title>Create Reapir</title>
+        <style>
+            form{
+                max-width: 300px;
+            }
+            label{
+                display: block;
+                margin-top: 10px;
+
+            }
+            input{
+                width: 200px;
+            }
+            textarea{
+                resize: none;
+            }
+
+
+        </style>
     </head>
     <body>
         {% include "includes/header.html" %}
@@ -23,7 +42,7 @@
 
             <button type="submit">Save</button>
         </form>
-        
+
         <p><a href="{% url 'employee_list' %}?filter=all">Back</a></p>
 
         {% include "includes/footer.html" %}

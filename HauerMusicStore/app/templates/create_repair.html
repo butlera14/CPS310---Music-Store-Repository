@@ -2,12 +2,30 @@
 <html>
     <head>
         <title>Create Reapir</title>
+        <style>
+            form{
+                max-width: 300px;
+            }
+            label{
+                display: block;
+                margin-top: 10px;
+
+            }
+            input{
+                width: 200px;
+            }
+            textarea{
+                resize: none;
+            }
+
+
+        </style>
     </head>
     <body>
         {% include "includes/header.html" %}
 
         <h1>Create New Repair</h1>
-        
+
         <form method="POST">
             {% csrf_token %}
             {{ form.non_field_errors }}

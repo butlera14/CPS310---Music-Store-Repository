@@ -17,6 +17,8 @@ class StudentForm(forms.ModelForm):
             "status",
         ]
         widgets = {
+            "instrument": forms.TextInput(),
+            "duration": forms.TextInput(),
             "start_date": forms.DateInput(attrs={"type": "date"}),
             "end_date": forms.DateInput(attrs={"type": "date"}),
             "start_time": forms.TimeInput(attrs={"type": "time"})
@@ -61,6 +63,7 @@ class ProductForm(forms.ModelForm):
             "status",
         ]
         widgets = {
+            "name": forms.TextInput(),
             "price": forms.NumberInput(attrs={"min": 0, "step": "0.01"}),
             "quantity": forms.NumberInput(attrs={"min": 0, "step": "1"})
         }
@@ -152,6 +155,11 @@ class CashierForm(forms.ModelForm):
             "status",
         ]
 
+        widgets = {
+            "register_password": forms.TextInput(),
+
+        }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -203,6 +211,10 @@ class EmployeeForm(forms.ModelForm):
             "status",
         ]
         widgets = {
+            "first": forms.TextInput(),
+            "middle_initial": forms.TextInput(),
+            "last": forms.TextInput(),
+            "phone": forms.TextInput(),
             "date_of_birth": forms.DateInput(attrs={"type": "date"}),
             "hourly_rate": forms.NumberInput(attrs={"min": 0, "step": "0.01"})
         }
@@ -279,6 +291,9 @@ class RepairForm(forms.ModelForm):
             "status",
         ]
         widgets = {
+            "instrument_name": forms.TextInput(),
+            "serial_number": forms.TextInput(),
+            "brand": forms.TextInput(),
             "date": forms.DateInput(attrs={"type": "date"})
         }
 
