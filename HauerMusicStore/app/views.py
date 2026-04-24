@@ -349,3 +349,30 @@ def category_products(request, category_id):
         'category': category,
         'products': products
     })
+
+def get_cart(request):
+    if request.user.is_authenticated:
+        cart, created = Cart.objects.get_or_create(user=request.user)
+    else:
+        cart, created = Cart.objects.get_or_create(user=None)
+    return cart
+
+def cart_view(request):
+    cart = request.session.get("cart", {})
+    items = []
+    total = 0
+
+    for product_id, quantity in cart.items():
+        product = Product.objects.get(product_id=product_id)
+        subtotal = product.price * quantity
+        total += subtotal
+        items.append({
+            "product": product,
+            "quantity": quantity,
+            "subtotal": subtotal
+        })
+
+    return render(request, "cart.html", {
+        "iems": items,
+        "total": total
+    })
