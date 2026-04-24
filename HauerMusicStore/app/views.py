@@ -72,7 +72,7 @@ def create_restock_order(request, id):
             obj.save()
             product.quantity += obj.quantity
             product.save()
-            return redirect('/manage-products/' + str(product.product_id), product_id=id)
+            return redirect('/manage-products/' + str(product.product_id))
     else:
         form = RestockOrderForm()
     return render(request, 'create_restock_order.html', {"form": form, "product": product})
@@ -113,8 +113,19 @@ def view_product(request, id):
         })
 
 def manage_products(request):
+    category_id = request.GET.get("category")
+
     products = Product.objects.all()
-    return render(request, 'manage_products.html', {'products': products})
+
+    if category_id:
+        products = products.filter(category_id=category_id)
+
+    categories = Category.objects.all()
+
+    return render(request, 'manage_products.html', {
+    'products': products,
+    'categories': categories
+})
 
 def supplier_list(request):
     suppliers = Supplier.objects.all()
@@ -125,7 +136,7 @@ def create_product(request):
         form = ProductForm(request.POST)
         if form.is_valid():
             product = form.save()
-            return redirect('/manage-products/' + str(product.product_id), product_id=id)
+            return redirect('/manage-products/' + str(product.product_id))
     else:
         form = ProductForm()
     return render(request, 'create_product.html', {"form": form})
@@ -156,8 +167,19 @@ def employee_list(request):
     return render(request, 'employees.html', {'employees': employees})
 
 def product_list(request):
+    category_id = request.GET.get("category")
+
     products = Product.objects.all()
-    return render(request, 'products.html', {'products': products})
+
+    if category_id:
+        products = products.filter(category_id=category_id)
+
+    categories = Category.objects.all()
+
+    return render(request, 'manage_products.html', {
+        'products': products,
+        'categories': categories
+    })
 
 def create_customer(request):
     if request.method == "POST":
@@ -346,7 +368,7 @@ def category_list(request):
     return render(request, 'categories.html', {'categories': categories})
 
 def category_products(request, category_id):
-    category = Category.objects.get(category_id=category_id)
+    category = get_object_or_404(Category, category_id=category_id)
     products = Product.objects.filter(category=category)
 
     return render(request, 'category_products.html', {
@@ -417,7 +439,7 @@ def checkout(request):
         product = Product.objects.get(product_id=product_id)
 
         if product.quantity < quantity:
-            continue
+            return redirect("cart")
 
         TransactionItem.objects.create(
             transaction=transaction,
