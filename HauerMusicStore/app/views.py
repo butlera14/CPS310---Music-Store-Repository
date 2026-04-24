@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import *
 from .forms import *
+from django.utils import timezone
 
 # Create your views here.
 def create_student(request, id):
@@ -342,7 +343,7 @@ def category_list(request):
     return render(request, 'categories.html', {'categories': categories})
 
 def category_products(request, category_id):
-    category = Category.objects.get(id=category_id)
+    category = Category.objects.get(category_id=category_id)
     products = Product.objects.filter(category=category)
 
     return render(request, 'category_products.html', {
@@ -364,7 +365,7 @@ def cart_view(request):
 
     for product_id, quantity in cart.items():
         product = Product.objects.get(product_id=product_id)
-        subtotal = product.price * quantity
+        subtotal = float(product.price) * quantity
         total += subtotal
         items.append({
             "product": product,
@@ -390,3 +391,72 @@ def remove_from_cart(request, product_id):
 
     request.session["cart"] = cart
     return redirect("cart")
+
+def checkout(request):
+    cart = request.session.get("cart", {})
+
+    if not cart:
+        return redirect("cart")
+
+    cashier = Cashier.objects.first()
+
+    if cashier is None:
+        return redirect("cart")
+    transaction = Transaction.objects.create(
+        cashier=cashier,
+        date=timezone.now().date(),
+        status="active"
+    )
+
+    total = 0
+
+    for product_id, quantity in cart.items():
+        product = Product.objects.get(product_id=product_id)
+
+        if product.quantity < quantity:
+            continue
+
+        TransactionItem.objects.create(
+            transaction=transaction,
+            product=product,
+            quantity=quantity,
+            status="active"
+        )
+
+        product.quantity -= quantity
+        product.save()
+
+        total += product.price * quantity
+
+    request.session["cart"] = {}
+
+    return redirect("view_transaction", id=transaction.transaction_id)
+
+def view_transactions(request):
+    transactions = Transaction.objects.all().order_by("-date")
+    return render(request, "transaction.html", {
+        "transactions": transactions
+    })
+
+def view_transaction(request, id):
+    transaction = get_object_or_404(Transaction, transaction_id=id)
+    items = TransactionItem.objects.filter(transaction=transaction)
+
+    item_list = []
+    total = 0
+
+    for item in items:
+        subtotal = item.product.price * item.quantity
+        total += subtotal
+
+        item_list.append({
+            "product": item.product,
+            "quantity": item.quantity,
+            "subtotal": subtotal
+        })
+
+    return render(request, "transaction_detail.html", {
+        "transaction": transaction,
+        "items": item_list,
+        "total": total
+    })
