@@ -2,7 +2,7 @@
     <p>This is a header, there are many like it but this one is mine</p>
     <nav>
         <ul>
-            <li><a href="https://www.youtube.com/watch?v=9hhMUT2U2L4&list=RD9hhMUT2U2L4&start_radio=1">Home</a></li>
+            <li><a href="{% url 'home' %}">Home</a></li>
             <li><a href="{% url 'repair_list' %}">Repairs</a></li>
             <li><a href="{% url 'customer_list' %}">Customers</a></li>
             <li><a href="{% url 'employee_list' %}?filter=all">Employees</a></li>

@@ -39,4 +39,5 @@ urlpatterns = [
     path('cart/remove/<int:product_id>/', views.remove_from_cart, name='remove_from_cart'),
     path('checkout/', views.checkout, name='checkout'),
     path('transactions/<int:id>/', views.view_transaction, name='view_transaction'),
+    path('', views.home, name='home'),
 ]

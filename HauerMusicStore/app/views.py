@@ -4,6 +4,9 @@ from .forms import *
 from django.utils import timezone
 
 # Create your views here.
+def home(request):
+    return render(request, "home.html")
+
 def create_student(request, id):
     customer = get_object_or_404(Customer, customer_id=id)
     if request.method == "POST":
