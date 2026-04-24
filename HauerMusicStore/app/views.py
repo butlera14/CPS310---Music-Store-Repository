@@ -373,6 +373,20 @@ def cart_view(request):
         })
 
     return render(request, "cart.html", {
-        "iems": items,
+        "items": items,
         "total": total
     })
+
+def remove_from_cart(request, product_id):
+    cart = request.session.get("cart", {})
+
+    product_id = str(product_id)
+
+    if product_id in cart:
+        cart[product_id] -= 1
+
+        if cart[product_id] <= 0:
+            del cart[product_id]
+
+    request.session["cart"] = cart
+    return redirect("cart")
