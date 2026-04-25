@@ -10,6 +10,21 @@
         {% include 'includes/header.html' %}
 
         <h1>Product Manager</h1>
+        <form method="get">
+            <label>Filter by Category:</label>
+
+            <select name="category">
+                <option value="">All</option>
+
+                    {% for category in categories %}
+                        <option value="{{ category.category_id }}">
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+            </select>
+
+            <button type="submit">Filter</button>
+        </form>
 
         <table>
             <tr>
