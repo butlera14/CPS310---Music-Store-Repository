@@ -2,6 +2,71 @@
 <html>
     <head>
         <title>Customer Manager</title>
+        <style>
+            body {
+                background: #181818;
+                color: #eee;
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+
+            h1 {
+                text-align: center;
+                margin-top: 40px;
+                font-weight: 300;
+            }
+
+            table {
+                width: 80%;
+                margin: 30px auto;
+                border-collapse: collapse;
+                background: #111;
+                border: 1px solid #333;
+            }
+
+            th, td {
+                padding: 12px;
+                border: 1px solid #333;
+                text-align: left;
+                white-space: nowrap;
+            }
+
+            th {
+                background: #222;
+                font-weight: bold;
+            }
+
+            td a {
+                color: #9cf;
+                text-decoration: none;
+            }
+
+            td a:hover {
+                opacity: 0.7;
+            }
+
+            .create-link {
+                text-align: center;
+                margin: 30px 0;
+            }
+
+            .create-link a {
+                display: inline-block;
+                margin-top: 10px;
+                color: #eee;
+                text-decoration: none;
+                padding: 8px 14px;
+                border: 1px solid #444;
+                border-radius: 4px;
+                transition: 0.2s ease;
+            }
+
+            .create-link a:hover {
+                background: #333;
+            }
+            
+        </style>
     </head>
     <body>
         {% include 'includes/header.html' %}
@@ -31,24 +96,10 @@
             {% endfor %}
         </table>
 
-        <p><a href="{% url 'create_customer' %}">Create New Customer</a></p>
+        <div class="create-link">
+            <a href="{% url 'create_customer' %}?filter=all">Create Customer</a>
+        </div>
 
         {% include 'includes/footer.html' %}
     </body>
 </html>
-<style>
-    table {
-        width: auto;
-        border-collapse: collapse;
-        table-layout: fixed;
-    }
-
-    th, td{
-        text-align: left;
-        border: 1px solid black;
-        padding: 8px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-</style>
