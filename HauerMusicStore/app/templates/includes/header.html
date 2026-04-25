@@ -1,13 +1,20 @@
-<header>
-    <p>This is a header, there are many like it but this one is mine</p>
+<header style="background:#111; color:#eee; padding:20px 30px; font-family:Arial, sans-serif;">
+  <div style="max-width:1200px; margin:auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+
+    <p style="margin:0; font-size:18px; opacity:0.9;">
+      Music Store Webpage
+    </p>
+
     <nav>
-        <ul>
-            <li><a href="{% url 'home' %}">Home</a></li>
-            <li><a href="{% url 'repair_list' %}">Repairs</a></li>
-            <li><a href="{% url 'customer_list' %}">Customers</a></li>
-            <li><a href="{% url 'employee_list' %}?filter=all">Employees</a></li>
-            <li><a href="{% url 'manage_products' %}">Products</a></li>
-            <li><a href="{% url 'cart' %}">Cart</a></li>
-        </ul>
+      <ul style="list-style:none; margin:0; padding:0; display:flex; gap:20px; flex-wrap:wrap;">
+        <li><a href="{% url 'home' %}" style="color:#eee; text-decoration:none;">Home</a></li>
+        <li><a href="{% url 'repair_list' %}" style="color:#eee; text-decoration:none;">Repairs</a></li>
+        <li><a href="{% url 'customer_list' %}" style="color:#eee; text-decoration:none;">Customers</a></li>
+        <li><a href="{% url 'employee_list' %}?filter=all" style="color:#eee; text-decoration:none;">Employees</a></li>
+        <li><a href="{% url 'manage_products' %}" style="color:#eee; text-decoration:none;">Products</a></li>
+        <li><a href="{% url 'cart' %}" style="color:#eee; text-decoration:none;">Cart</a></li>
+      </ul>
     </nav>
+
+  </div>
 </header>
