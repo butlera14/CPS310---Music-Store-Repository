@@ -2,28 +2,14 @@
 <html>
     <head>
         <title>Create Employee</title>
-        <title>Create Reapir</title>
-        <style>
-            form{
-                max-width: 300px;
-            }
-            label{
-                display: block;
-                margin-top: 10px;
-
-            }
-            input{
-                width: 200px;
-            }
-            textarea{
-                resize: none;
-            }
-
-
-        </style>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     </head>
+
     <body>
+
         {% include "includes/header.html" %}
+
         <h1>Create Employee</h1>
 
         <form method="POST">
@@ -60,7 +46,6 @@
             {{ form.status }}
 
             {% if instructor %}
-
             <label>Instructor:</label>
 
             <label>Hourly Rate:</label>
@@ -72,11 +57,9 @@
 
             <label>Status:</label>
             {{ instructor_form.status }}
-
             {% endif %}
 
             {% if cashier %}
-
             <label>Cashier:</label>
 
             <label>Register Password:</label>
@@ -84,20 +67,16 @@
 
             <label>Status:</label>
             {{ cashier_form.status }}
-
             {% endif %}
 
             {% if restocker %}
-
             <label>Restocker:</label>
 
             <label>Status:</label>
             {{ restocker_form.status }}
-
             {% endif %}
 
             {% if technician %}
-
             <label>Technician:</label>
 
             <label>Specialty:</label>
@@ -105,14 +84,15 @@
 
             <label>Status:</label>
             {{ technician_form.status }}
-
             {% endif %}
 
             <button type="submit">Save</button>
         </form>
 
-        <p><a href="{% url 'employee_list' %}?filter=all">Back</a></p>
-
+         <div class="link">
+            <a href="{% url 'employee_list' %}?filter=all">Back</a>
+        </div>
+        
         {% include "includes/footer.html" %}
     </body>
 </html>

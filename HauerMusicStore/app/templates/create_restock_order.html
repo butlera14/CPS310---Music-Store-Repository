@@ -2,6 +2,8 @@
 <html>
     <head>
         <title>Create Restock Order</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     </head>
     <body>
         {% include 'includes/header.html' %}
@@ -27,7 +29,9 @@
             <button type="submit">Save</button>
         </form>
 
-        <p><a href="{% url 'manage_products' %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'manage_products' %}?filter=all">Back</a>
+        </div>
 
         {% include 'includes/footer.html' %}
     </body>

@@ -2,21 +2,8 @@
 <html>
     <head>
         <title>Create Customer</title>
-
-        <style>
-            form{
-                max-width: 300px;
-            }
-            label{
-                display: block;
-                margin-top: 10px;
-
-            }
-            input{
-                width: 200px;
-            }
-
-        </style>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     </head>
     <body>
         {% include "includes/header.html" %}
@@ -47,14 +34,17 @@
             <label>Date of Birth</label>
             {{ form.date_of_birth }}
 
-            <label>News Letter</label>
+            <label>Newsletter</label>
             {{ form.news_letter }}
 
             <button type="submit">Save</button>
 
         </form>
 
-        <p><a href="{% url 'customer_list' %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'customer_list' %}?filter=all">Back</a>
+        </div>
+
         {% include "includes/footer.html" %}
     </body>
 </html>

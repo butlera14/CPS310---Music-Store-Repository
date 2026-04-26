@@ -2,6 +2,8 @@
 <html>
     <head>
         <title>{{ student }}</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     </head>
     <body>
         {% include "includes/header.html" %}
@@ -16,24 +18,10 @@
         <p>Discount: {{ student.discount }}</p>
         <p>Status: {{ student.status }}</p>
 
-        <p><a href="{% url 'edit_student' student.student_id %}">Edit</a></p>
-        <p><a href="{% url 'view_customer' student.customer_id %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'view_customer' student.customer_id %}?filter=all">Customer History</a>
+            <a href="{% url 'edit_student' student.student_id %}?filter=all">Edit</a>
+        </div>
         {% include "includes/footer.html" %}
     </body>
 </html>
-<style>
-    table {
-        width: auto;
-        border-collapse: collapse;
-        table-layout: fixed;
-    }
-
-    th, td{
-        text-align: left;
-        border: 1px solid black;
-        padding: 8px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-</style>

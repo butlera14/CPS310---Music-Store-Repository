@@ -2,6 +2,8 @@
 <html>
     <head>
         <title>View Repair</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     </head>
     <body>
         {% include "includes/header.html" %}
@@ -17,8 +19,11 @@
         <p>Labor Hours: {{ repair.labor_hours }}</p>
         <p>Status: {{ repair.status }}</p>
 
-        <p><a href="{% url 'edit_repair' repair.repair_id %}">Edit</a></p>
-        <p><a href="{% url 'repair_list' %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'edit_repair' repair.repair_id %}?filter=all">Edit</a>
+            <a href="{% url 'repair_list' %}?filter=all">Back</a>
+        </div>
+
         {% include "includes/footer.html" %}
     </body>
 </html>

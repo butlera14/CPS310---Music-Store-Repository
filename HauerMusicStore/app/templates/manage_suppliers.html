@@ -2,6 +2,8 @@
 <html>
     <head>
         <title>Supplier Manager</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     </head>
     <body>
         {% include 'includes/header.html' %}
@@ -29,8 +31,10 @@
             {% endfor %}
         </table>
 
-        <p><a href="{% url 'create_supplier' %}">Register New Supplier</a></p>
-        <p><a href="{% url 'manage_products' %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'create_supplier' %}?filter=all">Register New Supplier </a>
+            <a href="{% url 'manage_products' %}?filter=all">Back</a>
+        </div>
 
         {% include 'includes/footer.html' %}
     </body>

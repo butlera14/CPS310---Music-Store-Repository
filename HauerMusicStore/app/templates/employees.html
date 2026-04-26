@@ -2,16 +2,25 @@
 <html>
     <head>
         <title>Employees</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
     </head>
+
     <body>
+
         {% include "includes/header.html" %}
 
         <h1>Employee List</h1>
-        <p><a href="{% url 'employee_list' %}?filter=all">All</a></p>
-        <p><a href="{% url 'employee_list' %}?filter=instructor">Instructors</a></p>
-        <p><a href="{% url 'employee_list' %}?filter=cashier">Cashiers</a></p>
-        <p><a href="{% url 'employee_list' %}?filter=restocker">Restockers</a></p>
-        <p><a href="{% url 'employee_list' %}?filter=technician">Technician</a></p>
+
+        <div class="link">
+            <a href="{% url 'employee_list' %}?filter=all">All</a>
+            <a href="{% url 'employee_list' %}?filter=instructor">Instructors</a>
+            <a href="{% url 'employee_list' %}?filter=cashier">Cashiers</a>
+            <a href="{% url 'employee_list' %}?filter=restocker">Restockers</a>
+            <a href="{% url 'employee_list' %}?filter=technician">Technicians</a>
+        </div>
+
         <table>
             <tr>
                 <th>Employee ID</th>
@@ -19,6 +28,7 @@
                 <th>Status</th>
                 <th></th>
             </tr>
+
             {% for employee in employees %}
             <tr>
                 <td>{{ employee.employee_id}}</td>
@@ -29,28 +39,15 @@
             {% endfor %}
         </table>
 
-        <p><a href="{% url 'create_employee' %}">Create New Employee</a></p>
-        <p><a href="{% url 'create_instructor' %}">Create New Instructor</a></p>
-        <p><a href="{% url 'create_cashier' %}">Create New Cashier</a></p>
-        <p><a href="{% url 'create_restocker' %}">Create New Restocker</a></p>
-        <p><a href="{% url 'create_technician' %}">Create New Technician</a></p>
+        <div class="link">
+            <a href="{% url 'create_employee' %}">Create New Employee</a>
+            <a href="{% url 'create_instructor' %}">Create New Instructor</a>
+            <a href="{% url 'create_cashier' %}">Create New Cashier</a>
+            <a href="{% url 'create_restocker' %}">Create New Restocker</a>
+            <a href="{% url 'create_technician' %}">Create New Technician</a>
+        </div>
 
         {% include "includes/footer.html" %}
+
     </body>
 </html>
-<style>
-    table {
-        width: auto;
-        border-collapse: collapse;
-        table-layout: fixed;
-    }
-
-    th, td{
-        text-align: left;
-        border: 1px solid black;
-        padding: 8px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-</style>

@@ -2,24 +2,8 @@
 <html>
     <head>
         <title>Create Reapir</title>
-        <style>
-            form{
-                max-width: 300px;
-            }
-            label{
-                display: block;
-                margin-top: 10px;
-
-            }
-            input{
-                width: 200px;
-            }
-            textarea{
-                resize: none;
-            }
-
-
-        </style>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     </head>
     <body>
         {% include "includes/header.html" %}
@@ -64,7 +48,9 @@
 
         </form>
 
-        <p><a href="{% url 'repair_list' %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'repair_list' %}?filter=all">Back</a>
+        </div>
 
         {% include "includes/footer.html" %}
     </body>

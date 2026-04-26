@@ -2,6 +2,8 @@
 <html>
     <head>
         <title>{{ customer.first }} {{ customer.middle_initial}} {{ customer.last }}</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     </head>
     <body>
         {% include 'includes/header.html' %}
@@ -48,26 +50,12 @@
         </table>
         {% endif %}
 
-        <p><a href="{% url 'edit_customer' customer.customer_id %}">Edit</a></p>
-        <p><a href="{% url 'create_student' customer.customer_id %}">New Student</a></p>
-        <p><a href="{% url 'customer_list' %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'view_student' customer.customer_id %}">New Student</a>
+            <a href="{% url 'customer_list' %}?filter=all">Customer Manager</a>
+            <a href="{% url 'edit_customer' customer.customer_id %}">Edit</a>
+        </div>
 
         {% include 'includes/footer.html' %}
     </body>
 </html>
-<style>
-    table {
-        width: auto;
-        border-collapse: collapse;
-        table-layout: fixed;
-    }
-
-    th, td{
-        text-align: left;
-        border: 1px solid black;
-        padding: 8px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-</style>

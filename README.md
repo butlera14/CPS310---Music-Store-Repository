@@ -33,5 +33,27 @@ The design of our system is based on Phases I&II in which we developed the idea 
 
 # User guide
 
+Start Server:
+- cd HauerMusicStore
+- python manage.py runserver 
+
+Create new page:
+- create a view to pull data from database and send it to the page in app/views.py
+- create a url for the webpage in app/urls.py
+- create html file in app/templates/
+- Headers and footers are universal and are stored in template/includes
+- If a page needs a unique header or footer, just remove the Django template statement
+  
+Close Server:
+- In terminal press Ctrl + C
+  
+Open Admin Portal:
+- Go to http://127.0.0.1:8000/admin/
+- User: admin
+- Password: admin
+  
+Open Site:
+- Go to http://127.0.0.1:8000/PAGENAME
+- Use the urls in app/urls.py
 
 

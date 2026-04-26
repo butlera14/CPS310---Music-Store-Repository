@@ -2,6 +2,8 @@
 <html>
     <head>
         <title>Create Supplier</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     </head>
     <body>
         {% include 'includes/header.html' %}
@@ -30,7 +32,10 @@
             <button type="submit">Save</button>
         </form>
 
-        <p><a href="{% url 'supplier_list' %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'supplier_list' %}?filter=all">Back</a>
+        </div>
+
 
         {% include 'includes/footer.html' %}
     </body>

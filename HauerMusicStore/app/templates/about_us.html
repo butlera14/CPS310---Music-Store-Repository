@@ -1,35 +1,18 @@
-{% load static %}
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>About Us</title>
-</head>
-
-<body>
+<html>
     {% include 'includes/header.html' %}
+    <div class="text-container">
 
-    <h1>
-        About Us
-    </h1>
+        <head>
+            <title>About Us</title>
+            {% load static %}
+            <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+        </head>
 
-    <h2>Our Story</h2>
-    <p>
-        Hauer Music is a retail music store located in Centerville, Ohio at 528 Miamisburg Centerville Rd. 45459.
-        This family owned business was founded in 1937 by Michael Hauer.
-    </p>
-    <p>
-        For decades, Hauer Music has served musicians throughout the Dayton Area by providing high-quality musical instruments,
-        music lessons, and additional services to fit musician needs.
-    </p>
-    <p>
-        Hauer Music employs a diverse team of highly-trained professionals including managers, sales associates, repair technicians,
-        lesson instructors, reception staff, accountants, and restockers. Each role contributes to keeping the store running smoothly.
-    </p>
-
-    <div style="text-align: center;">
-        <img src="{% static 'images/hauer_music_store.jpg' %}" alt="Hauer Music Store">
+        <body>
+            <h2 class="section-title">About Us</h2>
+            <p>This is a store management system simulating that of a music store. We offer instruments, instrument accessories, lessons, repairs, and more. This project is to demonstrate the interconnectivity and communication of the systems.</p>
+        </body>
     </div>
-        {% include 'includes/footer.html' %}
-</body>
+    {% include 'includes/footer.html' %}
+</html>
