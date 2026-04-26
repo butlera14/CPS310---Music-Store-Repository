@@ -1,35 +1,26 @@
-<html>
-    {% include 'includes/header.html' %}
-    <body>
-
-        {% load static %}
-        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-
-        <h1>Order #{{ transaction.transaction_id }}</h1>
+{% include 'includes/header.html' %}
+<h1>Order #{{ transaction.transaction_id }}</h1>
 
 
-        <table border ="1" cellpadding="10">
-            <tr>
-                <th>Product</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Subtotal</th>
-            </tr>
+<button onclick="window.history.back()">Back</button>
 
-            {% for item in items %}
-            <tr>
-                <td>{{ item.product.name }}</td>
-                <td>${{ item.product.price }}</td>
-                <td>{{ item.quantity }}</td>
-                <td>${{ item.subtotal }}</td>
-            </tr>
-            {% endfor %}
-        </table>
+<table border ="1" cellpadding="10">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+    </tr>
 
-        <h3 style="margin-left: 80px;">Total: ${{ total }}</h3>
+    {% for item in items %}
+    <tr>
+        <td>{{ item.product.name }}</td>
+        <td>${{ item.product.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ item.subtotal }}</td>
+    </tr>
+    {% endfor %}
+</table>
 
-        <button onclick="window.history.back()">Back</button>
-
-    </body>
-    {% include 'includes/footer.html' %}
-</html>
+<h3>Total: ${{ total }}</h3>
+{% include 'includes/footer.html' %}

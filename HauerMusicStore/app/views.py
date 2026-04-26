@@ -102,7 +102,7 @@ def edit_product(request, id):
         form = ProductForm(request.POST, instance=product)
         if form.is_valid():
             form.save()
-            return redirect('manage-products/' + str(product.product_id))
+            return redirect(f'/manage-products/{product.product_id}')
     else:
         form = ProductForm(instance=product)
     return render(request, "create_product.html", {"form": form})
