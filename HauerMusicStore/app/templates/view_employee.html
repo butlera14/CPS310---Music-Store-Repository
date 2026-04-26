@@ -43,8 +43,12 @@
             <p>Status: {{ technician.status }}</p>
         {% endif %}
 
-        <p><a href="{% url 'edit_employee' employee.employee_id %}">Edit</a></p>
-        <p><a href="{% url 'employee_list' %}?filter=all">Back</a></p>
+
+        <div class="link">
+            <a href="{% url 'edit_employee' employee.employee_id %}?filter=all">Edit</a>
+            <a href="{% url 'employee_list' %}?filter=all">Back</a>
+        </div>
+
 
         {% include "includes/footer.html" %}
     </body>

@@ -52,9 +52,11 @@
             {% endfor %}
         </table>
 
-        <p><a href="{% url 'create_product' %}">Register New Product</a></p>
-        <p><a href="{% url 'restock_order_list' %}">Restock Order Log</a></p>
-        <p><a href="{% url 'supplier_list' %}">Manage Suppliers</a></p>
+        <div class="link">
+            <a href="{% url 'create_product' %}">Register New Product</a>
+            <a href="{% url 'restock_order_list' %}">Restock Order Log</a>
+            <a href="{% url 'supplier_list' %}">Manage Suppliers</a>
+        </div>
 
         {% include 'includes/footer.html' %}
     </body>

@@ -13,7 +13,7 @@
 
         <h1>Employee List</h1>
 
-        <div class="filter-links">
+        <div class="link">
             <a href="{% url 'employee_list' %}?filter=all">All</a>
             <a href="{% url 'employee_list' %}?filter=instructor">Instructors</a>
             <a href="{% url 'employee_list' %}?filter=cashier">Cashiers</a>
@@ -39,7 +39,7 @@
             {% endfor %}
         </table>
 
-        <div class="create-links">
+        <div class="link">
             <a href="{% url 'create_employee' %}">Create New Employee</a>
             <a href="{% url 'create_instructor' %}">Create New Instructor</a>
             <a href="{% url 'create_cashier' %}">Create New Cashier</a>

@@ -19,11 +19,8 @@
         <p>Labor Hours: {{ repair.labor_hours }}</p>
         <p>Status: {{ repair.status }}</p>
 
-
         <div class="link">
             <a href="{% url 'edit_repair' repair.repair_id %}?filter=all">Edit</a>
-        </div>
-        <div class="link">
             <a href="{% url 'repair_list' %}?filter=all">Back</a>
         </div>
 

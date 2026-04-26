@@ -42,10 +42,9 @@
 
         <div class="link">
             <a href="{% url 'edit_supplier' supplier.supplier_id %}?filter=all">Edit</a>
-        </div>
-        <div class="link">
             <a href="{% url 'supplier_list' %}?filter=all">Back</a>
         </div>
+    
         {% include 'includes/footer.html' %}
         
     </body>
