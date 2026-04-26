@@ -1,44 +1,50 @@
 
-
-<body>
+<html>
     {% include 'includes/header.html' %}
-</body>
+    <body>
+     
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+        
+        <h1>Your Cart</h1>
 
-<h2>Your Cart</h2>
+        <table border="1" cellpadding="10" cellspacing="0">
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
 
-<button onclick="window.history.back()">Back</button>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>${{ item.product.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ item.subtotal }}</td>
+                <td>
+                    <a href="{% url 'remove_from_cart' item.product.product_id %}">
+                        Remove
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
 
-<table border="1" cellpadding="10" cellspacing="0">
-    <tr>
-        <th>Product</th>
-        <th>Price</th>
-        <th>Quantity</th>
-        <th>Subtotal</th>
-        <th>Action</th>
-    </tr>
+        <h3 style="margin-left: 80px;">Total: ${{ total|floatformat:2 }}</h3>
 
-    {% for item in items %}
-    <tr>
-        <td>{{ item.product.name }}</td>
-        <td>${{ item.product.price }}</td>
-        <td>{{ item.quantity }}</td>
-        <td>${{ item.subtotal }}</td>
-        <td>
-            <a href="{% url 'remove_from_cart' item.product.product_id %}">
-                Remove
-            </a>
-        </td>
-    </tr>
-    {% endfor %}
-</table>
+        <form method="POST" action="{% url 'checkout' %}">
+            {% csrf_token %}
+            <button type="submit">Checkout</button>
+        </form>
+    
+        <div class="link">
+            <button style="button" onclick="window.history.back()">Back</button>
+        </div>
 
-<h3>Total: ${{ total|floatformat:2 }}</h3>
 
-<form method="POST" action="{% url 'checkout' %}">
-    {% csrf_token %}
-    <button type="submit">Checkout</button>
-</form>
-
-<body>
+      
+    </body>
     {% include "includes/footer.html" %}
-</body>
+</html>
