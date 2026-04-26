@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    {% include 'includes/header.html' %}
+    <div class="text-container">
+
+        <head>
+            <title>Welcome to the Music Store!</title>
+            {% load static %}
+            <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+        </head>
+
+        <body>
+            <h1>Welcome to Our Webpage!</h1>
+            <h2 class="section-title">Our Mission</h2>
+            <img src="{% static 'assets/piano.jpg' %}" class="center-img">
+
+            <p> Our mission is to provide access to the musical world for those in the community and to provide opprotunities to improve musically whether that is through lessons, or buying Little Timmy's first piano, we are here to offer!
+            
+        </body>
+    </div>
+    {% include 'includes/footer.html' %}
+</html>

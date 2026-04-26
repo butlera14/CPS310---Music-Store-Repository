@@ -136,5 +136,11 @@ button:hover {
     padding: 0 40px;     
 }
 
+.center-img {
+  display: block;       
+  margin-left: auto;   
+  margin-right: auto;
+  width: 300px;         
+}
 
 
