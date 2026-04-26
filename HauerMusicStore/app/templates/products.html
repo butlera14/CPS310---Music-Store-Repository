@@ -2,6 +2,8 @@
 <html>
     <head>
         <title>Products</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     </head>
     <body>
         {% include "includes/header.html" %}
@@ -47,20 +49,5 @@
     </body>
 </html>
 
-<style>
-    table {
-        width: auto;
-        border-collapse: collapse;
-        table-layout: fixed;
-    }
 
-    th, td{
-        text-align: left;
-        border: 1px solid black;
-        padding: 8px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-</style>
 
