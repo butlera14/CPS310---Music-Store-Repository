@@ -1,9 +1,17 @@
+<<<<<<< HEAD
 <html>
     {% include 'includes/header.html' %}
     <body>
 
         {% load static %}
         <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+=======
+{% include 'includes/header.html' %}
+<h1>Order #{{ transaction.transaction_id }}</h1>
+
+
+<button onclick="window.history.back()">Back</button>
+>>>>>>> 4c879ab1194bb6dcd719d053489a2eecc82f6b14
 
         <h1>Order #{{ transaction.transaction_id }}</h1>
 
