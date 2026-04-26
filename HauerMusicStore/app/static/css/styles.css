@@ -43,26 +43,6 @@ td a:hover {
   opacity: 0.7;
 }
 
-.create-link {
-  text-align: center;
-  margin: 30px 0;
-}
-
-.create-link a {
-  display: inline-block;
-  margin-top: 10px;
-  color: #eee;
-  text-decoration: none;
-  padding: 8px 14px;
-  border: 1px solid #444;
-  border-radius: 4px;
-  transition: 0.2s ease;
-}
-
-.create-link a:hover {
-  background: #333;
-}
-
 form {
   background: #111;
   border: 1px solid #333;
@@ -110,13 +90,13 @@ button:hover {
   background: #444;
 }
 
-.back-link {
+.link {
   text-align: center;
   margin-top: 20px;
   margin-bottom: 40px;
 }
 
-.back-link a {
+.link a {
   color: #eee;
   text-decoration: none;
   padding: 8px 14px;
@@ -125,6 +105,3 @@ button:hover {
    transition: 0.2s ease;
 }
 
-.back-link a:hover {
-  background: #333;
-}
