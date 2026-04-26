@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import *
 from .forms import *
 from django.utils import timezone
+from decimal import Decimal
 
 # Create your views here.
 def home(request):
@@ -212,14 +213,17 @@ def add_to_cart(request, product_id):
 
     cart = request.session.get("cart", {})
 
-    if str(product_id) in cart:
-        cart[str(product_id)] += 1
-    else:
-        cart[str(product_id)] = 1
+    pid = str(product_id)
+    current_qty = cart.get(pid, 0)
+
+    if current_qty >= product.quantity:
+        return redirect("/manage-products/")
+
+    cart[pid] = current_qty + 1
 
     request.session["cart"] = cart
 
-    return redirect("product_list")
+    return redirect("/manage-products")
 
 def edit_repair(request, id):
     repair = get_object_or_404(Repair, repair_id=id)
@@ -386,11 +390,13 @@ def get_cart(request):
 def cart_view(request):
     cart = request.session.get("cart", {})
     items = []
-    total = 0
+    total = Decimal("0.00")
 
     for product_id, quantity in cart.items():
         product = Product.objects.get(product_id=product_id)
-        subtotal = float(product.price) * quantity
+
+        price = Decimal(str(product.price))
+        subtotal = price * quantity
         total += subtotal
         items.append({
             "product": product,
@@ -433,13 +439,16 @@ def checkout(request):
         status="active"
     )
 
-    total = 0
+    total = Decimal("0.00")
 
     for product_id, quantity in cart.items():
         product = Product.objects.get(product_id=product_id)
 
         if product.quantity < quantity:
             return redirect("cart")
+
+        price = Decimal(str(product.price))
+        total += price * quantity
 
         TransactionItem.objects.create(
             transaction=transaction,
@@ -450,8 +459,6 @@ def checkout(request):
 
         product.quantity -= quantity
         product.save()
-
-        total += product.price * quantity
 
     request.session["cart"] = {}
 
@@ -468,10 +475,11 @@ def view_transaction(request, id):
     items = TransactionItem.objects.filter(transaction=transaction)
 
     item_list = []
-    total = 0
+    total = Decimal("0.00")
 
     for item in items:
-        subtotal = item.product.price * item.quantity
+        price = Decimal(str(item.product.price))
+        subtotal = price * item.quantity
         total += subtotal
 
         item_list.append({
@@ -485,3 +493,6 @@ def view_transaction(request, id):
         "items": item_list,
         "total": total
     })
+
+def about_us(request):
+    return render(request, "about_us.html")

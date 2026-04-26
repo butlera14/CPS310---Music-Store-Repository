@@ -5,7 +5,7 @@
     </head>
     <body>
         {% include 'includes/header.html' %}
-        
+
         <h1>{{ product.name }}</h1>
 
         <p>Product ID: {{ product.product_id }}</p>
@@ -14,6 +14,10 @@
         <p>Category: {{ product.category }}</p>
         <p>Stock: {{ product.quantity }}</p>
         <p>Price: ${{ product.price }}</p>
+        <form method="POST" action="{% url 'add_to_cart' product.product_id %}">
+            {% csrf_token %}
+            <button type="submit">Add to Cart</button>
+        </form>
         <p>Description: {{ product.description }}</p>
         <p>Status: {{ product.status }}</p>
 
