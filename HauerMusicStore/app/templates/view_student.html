@@ -19,8 +19,8 @@
         <p>Status: {{ student.status }}</p>
 
         <div class="link">
+            <a href="{% url 'view_customer' student.customer_id %}?filter=all">Customer History</a>
             <a href="{% url 'edit_student' student.student_id %}?filter=all">Edit</a>
-            <a href="{% url 'view_customer' student.customer_id %}?filter=all">Back</a>
         </div>
         {% include "includes/footer.html" %}
     </body>

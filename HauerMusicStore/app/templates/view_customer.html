@@ -51,9 +51,9 @@
         {% endif %}
 
         <div class="link">
-            <a href="{% url 'create_student' customer.customer_id %}">New Student</a>
+            <a href="{% url 'view_student' customer.customer_id %}">New Student</a>
+            <a href="{% url 'customer_list' %}?filter=all">Customer Manager</a>
             <a href="{% url 'edit_customer' customer.customer_id %}">Edit</a>
-            <a href="{% url 'customer_list' %}?filter=all">Back</a>
         </div>
 
         {% include 'includes/footer.html' %}
