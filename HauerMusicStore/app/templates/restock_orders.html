@@ -31,7 +31,9 @@
             {% endfor %}
         </table>
 
-        <p><a href="{% url 'manage_products' %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'manage_products' %}?filter=all">Back</a>
+        </div>
 
         {% include 'includes/footer.html' %}
     </body>

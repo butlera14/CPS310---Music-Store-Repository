@@ -16,16 +16,22 @@
         <p>Category: {{ product.category }}</p>
         <p>Stock: {{ product.quantity }}</p>
         <p>Price: ${{ product.price }}</p>
+        <p>Description: {{ product.description }}</p>
+        <p>Status: {{ product.status }}</p>
         <form method="POST" action="{% url 'add_to_cart' product.product_id %}">
             {% csrf_token %}
             <button type="submit">Add to Cart</button>
         </form>
-        <p>Description: {{ product.description }}</p>
-        <p>Status: {{ product.status }}</p>
 
         <p><a href="{% url 'create_restock_order' product.product_id %}">Create Restock Order</a></p>
-        <p><a href="{% url 'edit_product' product.product_id %}">Edit</a></p>
-        <p><a href="{% url 'manage_products' %}">Back</a></p>
+        
+        <div class="link">
+            <a href="{% url 'edit_product' product.product_id %}?filter=all">Edit</a>
+        </div>
+        <div class="link">
+            <a href="{% url 'manage_products' %}?filter=all">Back</a>
+        </div>
+
 
         {% include 'includes/footer.html' %}
     </body>

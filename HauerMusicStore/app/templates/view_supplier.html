@@ -40,8 +40,13 @@
         </table>
         {% endif %}
 
-        <p><a href="{% url 'edit_supplier' supplier.supplier_id %}">Edit</a></p>
-        <p><a href="{% url 'supplier_list' %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'edit_supplier' supplier.supplier_id %}?filter=all">Edit</a>
+        </div>
+        <div class="link">
+            <a href="{% url 'supplier_list' %}?filter=all">Back</a>
+        </div>
         {% include 'includes/footer.html' %}
+        
     </body>
 </html>

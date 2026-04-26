@@ -32,7 +32,10 @@
             <button type="submit">Save</button>
         </form>
 
-        <p><a href="{% url 'supplier_list' %}">Back</a></p>
+        <div class="link">
+            <a href="{% url 'supplier_list' %}?filter=all">Back</a>
+        </div>
+
 
         {% include 'includes/footer.html' %}
     </body>
