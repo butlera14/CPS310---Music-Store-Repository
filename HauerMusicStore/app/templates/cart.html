@@ -1,0 +1,44 @@
+
+
+<body>
+    {% include 'includes/header.html' %}
+</body>
+
+<h2>Your Cart</h2>
+
+<button onclick="window.history.back()">Back</button>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item.product.name }}</td>
+        <td>${{ item.product.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ item.subtotal }}</td>
+        <td>
+            <a href="{% url 'remove_from_cart' item.product.product_id %}">
+                Remove
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Total: ${{ total|floatformat:2 }}</h3>
+
+<form method="POST" action="{% url 'checkout' %}">
+    {% csrf_token %}
+    <button type="submit">Checkout</button>
+</form>
+
+<body>
+    {% include "includes/footer.html" %}
+</body>
