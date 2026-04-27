@@ -30,7 +30,7 @@ The design of our system is based on Phases I&II in which we developed the idea 
 
 # Implementation
 
-In implementing the project we started off with the basic Django framework, then from there we made the project look more stylized once the bare bones was figured out in order to ensure things go more smoothly. We refered to our digrams in order to ensure our webprogram was flowing the way it should be flowing.
+In implementing the project we started off with the basic Django framework, then from there we made the project look more stylized once the bare bones was figured out in order to ensure things go more smoothly. We refered to our diagrams in order to ensure our webprogram was flowing the way it should be flowing.
 
 # User guide
 
