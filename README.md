@@ -16,7 +16,6 @@
 
 #### Member 3: Scott Chee-wah <cheewahs1@udayton.edu>
 
-This file should be written in the Markdown syntax, which can be found here: https://confluence.atlassian.com/bitbucketserver/markdown-syntax-guide-776639995.html
 
 # Introduction
 
